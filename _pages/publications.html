@@ -1,0 +1,32 @@
+---
+layout: archive
+title: "Publications"
+permalink: /publications/
+author_profile: true
+---
+{% comment %}
+  Generated from _bibliography/publications.bib.
+  To add or change a publication, edit the .bib file and run:
+      python3 scripts/bib2data.py
+  which rewrites _data/publications.json (the data this page reads).
+{% endcomment %}
+<div id="pub-filter" class="filter" hidden></div>
+{% assign me = site.author.name %}
+{% assign by_year = site.data.publications | group_by: "year" %}
+{% for group in by_year %}
+<h2 id="y{{ group.name }}">{{ group.name }}</h2>
+{% for p in group.items %}
+<p class="entry" id="{{ p.key }}" data-type="{{ p.type }}">
+  <strong>{{ p.title }}</strong><br>
+  {% for a in p.authors %}{% if a == me %}<strong>{{ a }}</strong>{% else %}{{ a }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}<br>
+  <em>{{ p.venue }}</em>
+  {% if p.note %}<br>{{ p.note }}{% endif %}
+  {% if p.award %}<br><span class="award">{{ p.award }}</span>{% endif %}
+  <span class="chips">
+    {% for l in p.links %}<a class="chip chip--{{ l.kind }}" href="{{ l.url }}">{{ l.label }}</a>
+    {% endfor %}<button type="button" class="chip chip--bib" aria-expanded="false" aria-controls="bib-{{ p.key }}">BibTeX</button>
+  </span>
+</p>
+<pre class="bibtex" id="bib-{{ p.key }}" hidden>{{ p.bibtex | xml_escape }}</pre>
+{% endfor %}
+{% endfor %}

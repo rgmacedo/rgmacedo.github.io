@@ -136,6 +136,7 @@ exclude:
   - gulpfile.js
   - log
   - node_modules
+  - scripts
   - package.json
   - tmp
   - vendor

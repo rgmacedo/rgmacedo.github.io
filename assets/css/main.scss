@@ -371,8 +371,64 @@ img { max-width: 100%; height: auto; }
 .chip--pdf { border-color: var(--accent); color: var(--accent); }
 .chip--doi { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--muted); }
 
+button.chip { cursor: pointer; }
+.chip--bib[aria-expanded="true"] { border-color: var(--ink-2); color: var(--ink); }
+
+.prose .award { color: var(--accent); font-weight: 600; }
+
+/* BibTeX revealed under an entry */
+.prose pre.bibtex {
+  margin: -1rem 0 1.6rem;
+  padding: .9rem 1rem;
+  overflow-x: auto;
+  background: var(--paper-2);
+  border-left: 2px solid var(--accent);
+  border-radius: 0 3px 3px 0;
+  font: 400 .74rem/1.6 var(--mono);
+  color: var(--ink-2);
+  white-space: pre;
+}
+
 /* before JS runs, keep raw badges tidy */
 .prose a > img[src*="shields.io"] { height: 18px; vertical-align: middle; }
+
+/* ---------- publications filter (built by site.js) ----------
+   One line of text with two inline dropdowns.                   */
+
+/* on pages with the filter, the title sits right above it: no rule, tight gap */
+.main:has(#pub-filter) .page-head {
+  padding-bottom: 0;
+  margin-bottom: .9rem;
+  border-bottom: 0;
+}
+
+.filter {
+  margin: 0;
+  font: 400 .8rem/1.6 var(--mono);
+  color: var(--muted);
+}
+.filter[hidden] { display: none; }
+.filter__select {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  padding: 0 1rem 0 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0l4 5 4-5z' fill='%237a756a'/%3E%3C/svg%3E")
+    no-repeat right .1rem center;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color .15s, color .15s;
+}
+.filter__select:hover { color: var(--accent); }
+.filter__select option { color: var(--ink); background: var(--paper); }
+.prose h2.is-first { margin-top: 1.4rem; }
+.filter__probe { position: absolute; visibility: hidden; white-space: pre; }
+.filter__empty { color: var(--muted); font-style: italic; }
+.prose [hidden] { display: none !important; }
 
 /* ---------- home page tweaks ---------- */
 

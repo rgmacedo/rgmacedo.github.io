@@ -1,0 +1,7 @@
+#!/bin/sh
+# Regenerate _data/publications.json whenever publications.bib is committed.
+# Install once with:  ln -s ../../scripts/hooks/pre-commit .git/hooks/pre-commit
+if git diff --cached --name-only | grep -q '^_bibliography/publications.bib$'; then
+  python3 scripts/bib2data.py || exit 1
+  git add _data/publications.json
+fi

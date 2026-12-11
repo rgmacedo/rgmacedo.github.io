@@ -97,4 +97,159 @@
     while (first && first.nodeType === 3 && !first.textContent.trim()) first = first.nextSibling;
     if (first && first.nodeName === "STRONG" && p.querySelector("br")) p.classList.add("entry");
   });
+
+  // ---- BibTeX toggles on publication entries ------------------------------
+  function closeBib(entry) {
+    var btn = entry.querySelector(".chip--bib");
+    if (!btn) return;
+    btn.setAttribute("aria-expanded", "false");
+    var pre = document.getElementById(btn.getAttribute("aria-controls"));
+    if (pre) pre.hidden = true;
+  }
+  document.addEventListener("click", function (ev) {
+    var btn = ev.target.closest && ev.target.closest(".chip--bib");
+    if (!btn) return;
+    var pre = document.getElementById(btn.getAttribute("aria-controls"));
+    if (!pre) return;
+    var open = btn.getAttribute("aria-expanded") !== "true";
+    btn.setAttribute("aria-expanded", String(open));
+    pre.hidden = !open;
+    if (open) {
+      // select the citation so it can be copied straight away
+      var range = document.createRange();
+      range.selectNodeContents(pre);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+  });
+
+  // ---- publications filter (year × type) ----------------------------------
+  var filterEl = document.getElementById("pub-filter");
+  if (filterEl) initPubFilter(filterEl);
+
+  function initPubFilter(el) {
+    var TYPES = [
+      ["conference", "Conferences"], ["journal", "Journals"], ["workshop", "Workshops"],
+      ["thesis", "Theses"], ["preprint", "Preprints"]
+    ];
+    function inferType(venue) {
+      var v = venue.toLowerCase();
+      if (/thesis/.test(v)) return "thesis";
+      if (/arxiv|corr\b/.test(v)) return "preprint";
+      if (/workshop|@/.test(v)) return "workshop";
+      if (/transactions|journal|ieee access|surveys|proceedings of the vldb/.test(v)) return "journal";
+      return "conference";
+    }
+
+    // collect entries with the year from the nearest preceding <h2>
+    var pubs = [], year = null, heading = null;
+    Array.prototype.forEach.call(document.querySelectorAll(".prose > h2, .prose > p.entry"), function (n) {
+      if (n.nodeName === "H2") { year = n.textContent.trim(); n._pubs = []; n._isYear = /^\d{4}$/.test(year); heading = n; return; }
+      if (!year) return;
+      var em = n.querySelector(":scope > em");
+      var pub = { el: n, year: year, heading: heading,
+                  type: n.getAttribute("data-type") || inferType(em ? em.textContent : "") };
+      heading._pubs.push(pub);
+      pubs.push(pub);
+    });
+    if (!pubs.length) return;
+
+    var years = [];
+    pubs.forEach(function (p) { if (years.indexOf(p.year) === -1) years.push(p.year); });
+    var types = TYPES.filter(function (t) { return pubs.some(function (p) { return p.type === t[0]; }); });
+
+    var params = new URLSearchParams(location.search);
+    var state = { year: params.get("year") || "all", type: params.get("type") || "all" };
+    if (state.year !== "all" && years.indexOf(state.year) === -1) state.year = "all";
+    if (state.type !== "all" && !types.some(function (t) { return t[0] === state.type; })) state.type = "all";
+
+    // one line: "Showing [All years ▾] [All types ▾] · 27 publications"
+    function select(key, label, allText, options) {
+      var s = document.createElement("select");
+      s.className = "filter__select";
+      s.setAttribute("aria-label", label);
+      [["all", allText]].concat(options).forEach(function (o) {
+        var opt = document.createElement("option");
+        opt.value = o[0];
+        opt.textContent = o[1];
+        s.appendChild(opt);
+      });
+      s.value = state[key];
+      s.addEventListener("change", function () { state[key] = s.value; render(true); });
+      return s;
+    }
+    var yearSel = select("year", "Filter by year", "All years", years.map(function (y) { return [y, y]; }));
+    var typeSel = select("type", "Filter by type", "All types", types.map(function (t) { return [t[0], t[1]]; }));
+    var status = document.createElement("span");
+    status.className = "filter__status";
+    status.setAttribute("aria-live", "polite");
+    el.appendChild(document.createTextNode("Showing "));
+    el.appendChild(yearSel);
+    el.appendChild(document.createTextNode(" "));
+    el.appendChild(typeSel);
+    el.appendChild(status);
+    var empty = document.createElement("p");
+    empty.className = "filter__empty";
+    empty.textContent = "No publications match these filters.";
+    empty.hidden = true;
+    el.parentNode.insertBefore(empty, el.nextSibling);
+    el.hidden = false;
+
+    function matches(p, s) {
+      return (s.year === "all" || p.year === s.year) && (s.type === "all" || p.type === s.type);
+    }
+    function count(key, value) {
+      var s = { year: state.year, type: state.type };
+      s[key] = value;
+      return pubs.filter(function (p) { return matches(p, s); }).length;
+    }
+
+    function render(push) {
+      var shown = 0;
+      pubs.forEach(function (p) {
+        var on = matches(p, state);
+        p.el.hidden = !on;
+        if (on) shown++;
+        else closeBib(p.el);
+      });
+      Array.prototype.forEach.call(document.querySelectorAll(".prose > h2"), function (h) {
+        if (h._pubs && h._pubs.length) h.hidden = !h._pubs.some(function (p) { return !p.el.hidden; });
+      });
+      // the first visible year heading sits closer to the filter line
+      var firstShown = true;
+      Array.prototype.forEach.call(document.querySelectorAll(".prose > h2"), function (h) {
+        h.classList.toggle("is-first", firstShown && !h.hidden);
+        if (!h.hidden) firstShown = false;
+      });
+      // grey out options that would show nothing given the other filter
+      [[yearSel, "year"], [typeSel, "type"]].forEach(function (pair) {
+        Array.prototype.forEach.call(pair[0].options, function (o) {
+          o.disabled = o.value !== state[pair[1]] && count(pair[1], o.value) === 0;
+        });
+      });
+      // size each dropdown to its selected text, so the line reads like a sentence
+      [yearSel, typeSel].forEach(function (sel) {
+        var probe = document.createElement("span");
+        probe.className = "filter__probe";
+        probe.textContent = sel.options[sel.selectedIndex].textContent;
+        el.appendChild(probe);
+        sel.style.width = Math.ceil(probe.getBoundingClientRect().width) + 16 + "px";
+        el.removeChild(probe);
+      });
+      status.textContent = " \u00b7 " + (shown === pubs.length ? pubs.length : shown + " of " + pubs.length) + " publications";
+      empty.hidden = shown !== 0;
+
+      if (push) {
+        var q = new URLSearchParams();
+        if (state.year !== "all") q.set("year", state.year);
+        if (state.type !== "all") q.set("type", state.type);
+        var qs = q.toString();
+        history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+      }
+    }
+    render(false);
+    // re-measure the dropdowns once web fonts have loaded
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { render(false); });
+  }
 })();
