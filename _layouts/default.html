@@ -1,31 +1,81 @@
----
-layout: compress
----
-
-{% include base_path %}
-
 <!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js">
+{% include base_path %}
+{% assign is_home = false %}{% if page.url == "/" %}{% assign is_home = true %}{% endif %}
+<html lang="{{ site.locale | slice: 0,2 | default: "en" }}">
   <head>
-    {% include head.html %}
-    {% include head/custom.html %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% include seo.html %}
+    <link href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ base_path }}/feed.xml{% endif %}" type="application/atom+xml" rel="alternate" title="{{ site.title }} Feed">
+    <script>
+      try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ base_path }}/assets/css/main.css">
+    <link rel="icon" href="{{ base_path }}/images/site-logo.png">
   </head>
 
-  <body>
+  <body class="{% if is_home %}is-home{% endif %}">
+    <a class="skip" href="#content">Skip to content</a>
 
-    {% include browser-upgrade.html %}
-    {% include masthead.html %}
+    <aside class="rail">
+      <div class="rail__inner">
+        <a class="rail__name" href="{{ base_path }}/">{{ site.author.name }}</a>
+        <p class="rail__role"><span>Assistant Researcher</span> <span>INESC TEC &amp; U. Minho</span></p>
 
-    {{ content }}
+        <nav class="rail__nav" aria-label="Main">
+          <ol>
+            <li><a href="{{ base_path }}/" {% if is_home %}aria-current="page"{% endif %}>About</a></li>
+            {% for link in site.data.navigation.main %}
+              {% assign short = link.title | replace: "Supervision and Teaching", "Supervision &amp; Teaching" %}
+              <li><a href="{{ base_path }}{{ link.url }}" {% if page.url == link.url %}aria-current="page"{% endif %}>{{ short }}</a></li>
+            {% endfor %}
+          </ol>
+        </nav>
 
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
+        <ul class="rail__links">
+          {% if site.author.email %}<li><a href="mailto:{{ site.author.email | replace: ' at ', '@' | replace: ' dot ', '.' }}">Email</a></li>{% endif %}
+          {% if site.author.googlescholar %}<li><a href="{{ site.author.googlescholar }}">Scholar</a></li>{% endif %}
+          <li><a href="https://dblp.org/pid/159/9543.html">DBLP</a></li>
+          {% if site.author.github %}<li><a href="https://github.com/{{ site.author.github }}">GitHub</a></li>{% endif %}
+          {% if site.author.linkedin %}<li><a href="https://www.linkedin.com/in/{{ site.author.linkedin }}">LinkedIn</a></li>{% endif %}
+          {% if site.author.mastodon %}<li><a rel="me" href="https://discuss.systems/@rgmacedo">Mastodon</a></li>{% endif %}
+        </ul>
+
+        <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
+          <span class="theme-toggle__dot"></span><span class="theme-toggle__label">Theme</span>
+        </button>
+      </div>
+    </aside>
+
+    <main id="content" class="main">
+      {% if is_home %}
+        <header class="hero">
+          <img class="hero__photo" src="{{ site.author.avatar }}" alt="Portrait of {{ site.author.name }}" width="168" height="168">
+          <div>
+            <p class="eyebrow">Storage · Operating systems · HPC · Energy</p>
+            <h1 class="hero__title">Building blocks for <em>faster</em>, <em>sturdier</em>, and <em>greener</em> large-scale infrastructure.</h1>
+          </div>
+        </header>
+      {% elsif page.title and page.title != "" %}
+        <header class="page-head">
+          <p class="eyebrow">{{ site.author.name }}</p>
+          <h1 class="page-head__title">{{ page.title }}</h1>
+        </header>
+      {% endif %}
+
+      <article class="prose">
+        {{ content }}
+      </article>
+
+      <footer class="foot">
+        <span>© {{ site.time | date: "%Y" }} {{ site.author.name }}</span>
+        <span>Braga, Portugal</span>
       </footer>
-    </div>
+    </main>
 
-    {% include scripts.html %}
-
+    <script src="{{ base_path }}/assets/js/site.js" defer></script>
   </body>
 </html>
