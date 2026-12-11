@@ -1,0 +1,1 @@
+{% assign i = include.item %}<li>{{ i.name }}{% if i.role %} – {{ i.role }}{% endif %}{% if i.label %} ({% if i.url %}<a href="{{ i.url }}">{{ i.label }} {{ i.year }}</a>{% else %}{{ i.label }} {{ i.year }}{% endif %}){% endif %}{% if i.track %}, {{ i.track }}{% endif %}{% if i.note %} [<strong>{{ i.note }}</strong>]{% endif %}</li>

@@ -22,7 +22,7 @@
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --rail-w: 17rem;
-  --measure: 46rem;
+  --measure: 50rem;
   color-scheme: light;
 }
 
@@ -395,8 +395,8 @@ button.chip { cursor: pointer; }
 /* ---------- publications filter (built by site.js) ----------
    One line of text with two inline dropdowns.                   */
 
-/* on pages with the filter, the title sits right above it: no rule, tight gap */
-.main:has(#pub-filter) .page-head {
+/* on pages with a filter/toggle line, the title sits right above it: no rule, tight gap */
+.main:has(#pub-filter, #view-toggle) .page-head {
   padding-bottom: 0;
   margin-bottom: .9rem;
   border-bottom: 0;
@@ -429,6 +429,37 @@ button.chip { cursor: pointer; }
 .filter__probe { position: absolute; visibility: hidden; white-space: pre; }
 .filter__empty { color: var(--muted); font-style: italic; }
 .prose [hidden] { display: none !important; }
+
+/* ---------- TL;DR / full toggle (service page) ---------- */
+
+.viewtoggle {
+  margin: 0 0 0 !important;
+  font: 400 .8rem/1.6 var(--mono);
+  color: var(--muted);
+}
+.viewtoggle button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color .15s;
+}
+.viewtoggle button:hover { color: var(--accent); }
+.viewtoggle button[aria-pressed="true"] { color: var(--ink); }
+.viewtoggle span { margin: 0 .35rem; }
+.viewtoggle + .svc > h2:first-child { margin-top: 1.4rem; }
+
+.svc[data-view="short"] .svc-full,
+.svc[data-view="full"] .svc-short { display: none; }
+
+.svc-short a { text-decoration-color: transparent; }
+.svc-short a:hover { text-decoration-color: currentColor; }
+.svc-short small { font-size: .82em; color: var(--muted); }
+.svc-short .sep { color: var(--muted); }
+.svc-full h3 { margin: 1.6rem 0 .5rem; font-size: 1.4rem; }
+.svc-full h3:first-child { margin-top: 0; }
 
 /* ---------- home page tweaks ---------- */
 

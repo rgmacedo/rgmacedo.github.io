@@ -1,0 +1,39 @@
+---
+layout: archive
+title: "Service"
+permalink: /service/
+author_profile: true
+---
+{% comment %}
+  Generated from _data/service.yml: edit that file to add or change entries.
+  Two views: TL;DR (year + acronyms) and Full (one line per entry).
+{% endcomment %}
+<p id="view-toggle" class="viewtoggle" role="group" aria-label="Level of detail">
+  <button type="button" data-view="short" aria-pressed="true">TL;DR</button>
+  <span aria-hidden="true">/</span>
+  <button type="button" data-view="full" aria-pressed="false">Full list</button>
+</p>
+
+<div class="svc" data-view="short">
+{% for section in site.data.service %}
+  <h2>{{ section.title }}</h2>
+  {% assign by_year = section.items | group_by: "year" %}
+
+  <ul class="timeline svc-short">
+  {% for g in by_year %}
+    <li><time>{{ g.name }}</time><span>{% for i in g.items %}{% if i.url %}<a href="{{ i.url }}">{{ i.acronym }}</a>{% else %}{{ i.acronym }}{% endif %}{% if i.tag %} <small>({{ i.tag }})</small>{% endif %}{% unless forloop.last %}<span class="sep"> · </span>{% endunless %}{% endfor %}</span></li>
+  {% endfor %}
+  </ul>
+
+  <div class="svc-full">
+  {% if section.grouped == false %}
+    <ul>{% for i in section.items %}{% include service-item.html item=i %}{% endfor %}</ul>
+  {% else %}
+    {% for g in by_year %}
+    <h3>{{ g.name }}</h3>
+    <ul>{% for i in g.items %}{% include service-item.html item=i %}{% endfor %}</ul>
+    {% endfor %}
+  {% endif %}
+  </div>
+{% endfor %}
+</div>

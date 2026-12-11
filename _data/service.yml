@@ -1,0 +1,239 @@
+# Service activities, rendered by _pages/service.html in two views:
+#   Full  : one line per entry, grouped by year
+#   TL;DR : one line per year with just the acronyms
+#
+# Per entry:
+#   year     (required)
+#   acronym  (required) short name for the TL;DR view, e.g. ICPE
+#   name     (required) full name, as shown in the full view
+#   label    link text in the full view (the year is appended), e.g. "ACM/SPEC ICPE"
+#   url      venue website
+#   role     e.g. Reproducibility chair
+#   track    e.g. Poster track
+#   note     shown in bold after the entry, e.g. ShadowPC
+#   tag      short qualifier for the TL;DR view, e.g. poster
+# Keep entries newest first.
+
+- title: Organization
+  grouped: false
+  items:
+    - year: 2027
+      acronym: CHEOPS
+      name: 7th Workshop on Challenges and Opportunities of Efficient and Performant Storage Systems
+      role: PC chair
+      label: CHEOPS
+      url: https://cheops-workshop.github.io/
+      tag: PC chair
+    - year: 2026
+      acronym: PDSW
+      name: 11th International Parallel Data Systems Workshop
+      role: Reproducibility chair
+      label: PDSW
+      url: https://pdsw.org/index.shtml
+      tag: reproducibility chair
+    - year: 2025
+      acronym: PDSW
+      name: 10th International Parallel Data Systems Workshop
+      role: Reproducibility chair
+      label: PDSW
+      url: https://www.pdsw.org/pdsw25/index.shtml
+      tag: reproducibility chair
+
+- title: Program Committee · Conferences
+  items:
+    - year: 2027
+      acronym: IPDPS
+      name: 41st IEEE International Parallel and Distributed Processing Symposium
+      label: IEEE IPDPS
+      url: https://www.ipdps.org/
+    - year: 2027
+      acronym: ICS
+      name: 41st ACM International Conference on Supercomputing
+      label: ACM ICS
+      url: https://klab-ai3.github.io/ics2027/
+    - year: 2027
+      acronym: ICPE
+      name: 18th ACM/SPEC International Conference on Performance Engineering
+      label: ACM/SPEC ICPE
+      url: https://icpe2027.spec.org/
+    - year: 2027
+      acronym: SCA
+      name: Supercomputing Asia
+      label: SCA
+      url: https://www.sc-asia.org/
+    - year: 2026
+      acronym: ICPP
+      name: 55th ACM International Conference on Parallel Processing
+      label: ACM ICPP
+      url: https://icpp2026.github.io/
+    - year: 2026
+      acronym: ICS
+      name: 40th ACM International Conference on Supercomputing
+      label: ACM ICS
+      url: https://dipsa-qub.github.io/ICS2026-webpage/
+    - year: 2026
+      acronym: ICPE
+      name: 17th ACM/SPEC International Conference on Performance Engineering
+      label: ACM/SPEC ICPE
+      url: https://icpe2026.spec.org/
+    - year: 2026
+      acronym: CCGrid
+      name: 26th IEEE International Symposium on Cluster, Cloud, and Internet Computing
+      label: IEEE CCGrid
+      url: https://ccgrid2026.cdms.westernsydney.edu.au/
+    - year: 2026
+      acronym: CLUSTER
+      name: IEEE International Conference on Cluster Computing
+      label: IEEE CLUSTER
+      url: https://clustercomp.org/2026/
+    - year: 2026
+      acronym: SBAC-PAD
+      name: 38th IEEE/SBC International Symposium on Computer Architecture and High Performance Computing
+      label: IEEE SBAC-PAD
+      url: https://coco-arcos.github.io/sbac-pad2026/
+    - year: 2025
+      acronym: SSDBM
+      name: 37th International Conference on Scalable Scientific Data Management
+      label: SSDBM
+      url: https://ssdbm.org/2025/index
+    - year: 2024
+      acronym: ASPLOS
+      name: ACM International Conference on Architectural Support for Programming Languages and Operating Systems
+      label: ASPLOS
+      url: https://www.asplos-conference.org/asplos2024/
+    - year: 2023
+      acronym: EuroSys
+      name: ACM European Conference on Computer Systems
+      label: EuroSys
+      url: https://2023.eurosys.org/
+      note: ShadowPC
+      tag: shadow PC
+
+- title: Program Committee · Workshops
+  items:
+    - year: 2026
+      acronym: REX-IO
+      name: 6th Workshop on Re-envisioning Extreme-Scale I/O for Emerging Hybrid HPC Workloads, co-located with ACM HPDC
+      label: REX-IO
+      url: https://sites.google.com/view/rexio/home
+    - year: 2026
+      acronym: INSYDE
+      name: Workshop on Intelligent System Design, co-located with ACM EuroSys
+      label: INSYDE
+      url: https://sites.google.com/view/insyde-eurosys26
+    - year: 2026
+      acronym: CHEOPS
+      name: Sixth Workshop on Challenges and Opportunities of Efficient and Performant Storage Systems, co-located with ACM EuroSys
+      label: CHEOPS
+      url: https://cheops-workshop.github.io/
+    - year: 2026
+      acronym: ESSA
+      name: 7th Workshop on Extreme-Scale Storage and Analysis, co-located with IEEE IPDPS
+      label: ESSA
+      url: https://sites.google.com/view/essa-2026
+    - year: 2026
+      acronym: CLUSTER
+      name: IEEE International Conference on Cluster Computing
+      label: IEEE CLUSTER
+      url: https://clustercomp.org/2026/posters/
+      track: Poster track
+      tag: posters
+    - year: 2026
+      acronym: HPDC
+      name: ACM International Symposium on High-Performance and Distributed Computing
+      label: HPDC
+      url: https://hpdc.sci.utah.edu/2026/calls-posters.html
+      track: Poster track
+      tag: posters
+    - year: 2025
+      acronym: W-RLDM
+      name: 1st Workshop on Reliable Large-scale Data Management, co-located with IEEE SRDS
+      label: W-RLDM
+      url: https://rldm.invisiblelab.dev/index.html
+    - year: 2025
+      acronym: REX-IO
+      name: 5th Workshop on Re-envisioning Extreme-Scale I/O for Emerging Hybrid HPC Workloads, co-located with IEEE Cluster
+      label: REX-IO
+      url: https://sites.google.com/view/rexio/
+    - year: 2025
+      acronym: ESSA
+      name: 6th Workshop on Extreme-Scale Storage and Analysis, co-located with IEEE IPDPS
+      label: ESSA
+      url: https://sites.google.com/view/essa-2025/home
+    - year: 2025
+      acronym: Euro-Par
+      name: 31st International Conference on Parallel and Distributed Computing
+      label: Euro-Par
+      url: https://2025.euro-par.org/
+      track: Posters and Demos track
+      tag: posters & demos
+    - year: 2024
+      acronym: Euro-Par
+      name: 30th International Conference on Parallel and Distributed Computing
+      label: Euro-Par
+      url: https://2024.euro-par.org/
+      track: Posters and Demos track
+      tag: posters & demos
+    - year: 2023
+      acronym: REX-IO
+      name: 3rd Workshop on Re-envisioning Extreme-Scale I/O for Emerging Hybrid HPC Workloads, co-located with IEEE Cluster
+      label: REX-IO
+      url: https://sites.google.com/view/rexio/previous-editions/rex-io-2023/rex-io-2023-program-committee
+    - year: 2023
+      acronym: ESSA
+      name: 4th Workshop on Extreme-Scale Storage and Analysis, co-located with IEEE IPDPS
+      label: ESSA
+      url: https://sites.google.com/view/essa-2023/home
+    - year: 2022
+      acronym: REX-IO
+      name: 2nd Workshop on Re-envisioning Extreme-Scale I/O for Emerging Hybrid HPC Workloads, co-located with IEEE Cluster
+      label: REX-IO
+      url: https://sites.google.com/view/rexio/previous-editions/rex-io-2022/rex-io-2022-program-committee
+
+- title: Reviewer
+  items:
+    - year: 2026
+      acronym: FGCS
+      name: Future Generation Compute Systems
+    - year: 2025
+      acronym: TACO
+      name: ACM Transactions on Architecture and Code Optimization
+    - year: 2024
+      acronym: TACO
+      name: ACM Transactions on Architecture and Code Optimization
+    - year: 2024
+      acronym: J. Supercomputing
+      name: Journal of Supercomputing
+    - year: 2023
+      acronym: J. Supercomputing
+      name: Journal of Supercomputing
+    - year: 2022
+      acronym: DSN
+      name: IEEE/IFIP International Conference on Dependable Systems and Networks
+      label: DSN
+      url: https://dsn2022.github.io/
+    - year: 2021
+      acronym: DSN
+      name: IEEE/IFIP International Conference on Dependable Systems and Networks
+      label: DSN
+      url: https://dsn2021.ntu.edu.tw/
+    - year: 2021
+      acronym: ICDCS
+      name: IEEE International Conference on Distributed Computing Systems
+      label: ICDCS
+      url: https://icdcs2021.us/
+    - year: 2019
+      acronym: SRDS
+      name: IEEE International Symposium on Reliable Distributed Systems
+      label: SRDS
+      url: https://srds2019.projet.liris.cnrs.fr/
+    - year: 2019
+      acronym: DSN
+      name: IEEE/IFIP International Conference on Dependable Systems and Networks
+      label: DSN
+      url: http://2019.dsn.org/
+    - year: 2018
+      acronym: Middleware
+      name: ACM/IFIP International Middleware Conference
+      label: Middleware
+      url: http://2018.middleware-conference.org/

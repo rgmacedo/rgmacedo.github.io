@@ -124,6 +124,29 @@
     }
   });
 
+  // ---- TL;DR / full toggle (service page) ---------------------------------
+  var viewToggle = document.getElementById("view-toggle");
+  var svc = document.querySelector(".svc");
+  if (viewToggle && svc) {
+    var setView = function (view, push) {
+      svc.setAttribute("data-view", view);
+      Array.prototype.forEach.call(viewToggle.querySelectorAll("button"), function (b) {
+        b.setAttribute("aria-pressed", String(b.dataset.view === view));
+      });
+      if (push) {
+        var q = new URLSearchParams(location.search);
+        if (view === "full") q.set("view", "full"); else q.delete("view");
+        var qs = q.toString();
+        history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+      }
+    };
+    viewToggle.addEventListener("click", function (ev) {
+      var b = ev.target.closest("button[data-view]");
+      if (b) setView(b.dataset.view, true);
+    });
+    if (new URLSearchParams(location.search).get("view") === "full") setView("full", false);
+  }
+
   // ---- publications filter (year × type) ----------------------------------
   var filterEl = document.getElementById("pub-filter");
   if (filterEl) initPubFilter(filterEl);
