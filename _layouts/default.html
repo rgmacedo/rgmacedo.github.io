@@ -29,8 +29,7 @@
           <ol>
             <li><a href="{{ base_path }}/" {% if is_home %}aria-current="page"{% endif %}>About</a></li>
             {% for link in site.data.navigation.main %}
-              {% assign short = link.title | replace: "Supervision and Teaching", "Supervision &amp; Teaching" %}
-              <li><a href="{{ base_path }}{{ link.url }}" {% if page.url == link.url %}aria-current="page"{% endif %}>{{ short }}</a></li>
+              <li><a href="{{ base_path }}{{ link.url }}" {% if page.url == link.url %}aria-current="page"{% endif %}>{{ link.title }}</a></li>
             {% endfor %}
           </ol>
         </nav>

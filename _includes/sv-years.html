@@ -1,0 +1,1 @@
+{% assign s = include.s %}{% assign now = site.time | date: "%Y" | plus: 0 %}{% if s.year %}{{ s.year }}{% elsif s.end %}{% if s.end == s.start %}{{ s.start }}{% else %}{{ s.start }} – {{ s.end }}{% endif %}{% elsif s.start > now %}from {{ s.start }}{% else %}{{ s.start }} – present{% endif %}

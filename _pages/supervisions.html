@@ -1,0 +1,60 @@
+---
+layout: archive
+title: "Supervision"
+permalink: /supervision/
+author_profile: true
+---
+{% comment %}
+  Generated from _data/supervision.yml: edit that file to add or change people.
+  Sections with no entries are not shown.
+  Ongoing / Completed is worked out from the years (no "end" = ongoing).
+{% endcomment %}
+{% assign now = site.time | date: "%Y" | plus: 0 %}
+{% assign all = site.data.supervision | where_exp: "s", "s.hidden != true" %}
+
+{% comment %} counts for the summary line {% endcomment %}
+{% assign phd = all | where: "level", "phd" %}{% assign phd_on = phd | where_exp: "s", "s.end == nil" | size %}
+{% assign msc = all | where: "level", "msc" %}{% assign msc_on = msc | where_exp: "s", "s.end == nil" | size %}
+{% assign res = all | where: "level", "researcher" %}
+{% assign hosted = all | where: "level", "hosting" %}
+{% assign mentor = all | where: "level", "mentorship" %}
+
+<p id="view-toggle" class="viewtoggle" role="group" aria-label="Level of detail">
+  <button type="button" data-view="short" aria-pressed="true">TL;DR</button>
+  <span aria-hidden="true">/</span>
+  <button type="button" data-view="full" aria-pressed="false">Full list</button>
+</p>
+
+{% capture parts %}
+{% if phd.size > 0 %}<span><strong>{{ phd.size }}</strong> PhD ({% include sv-split.html on=phd_on all=phd.size %})</span>|{% endif %}
+{% if msc.size > 0 %}<span><strong>{{ msc.size }}</strong> MSc ({% include sv-split.html on=msc_on all=msc.size %})</span>|{% endif %}
+{% if res.size > 0 %}<span><strong>{{ res.size }}</strong> researcher{% if res.size != 1 %}s{% endif %}</span>|{% endif %}
+{% if hosted.size > 0 %}<span><strong>{{ hosted.size }}</strong> hosted visitor{% if hosted.size != 1 %}s{% endif %}</span>|{% endif %}
+{% if mentor.size > 0 %}<span><strong>{{ mentor.size }}</strong> research mentorship{% if mentor.size != 1 %}s{% endif %}</span>|{% endif %}
+{% endcapture %}
+{% assign parts = parts | strip | split: "|" %}
+<p class="sv-summary">{% for x in parts %}{% assign xs = x | strip %}{% if xs == "" %}{% continue %}{% endif %}{% unless forloop.first %}<span class="sep">·</span>{% endunless %}{{ xs }}{% endfor %}</p>
+
+{% assign levels = "phd|msc|researcher|hosting|mentorship" | split: "|" %}
+{% assign statuses = "on|done" | split: "|" %}
+<div class="svc" data-view="short">
+{% for level in levels %}
+  {% case level %}{% when "phd" %}{% assign title = "PhD theses" %}{% when "msc" %}{% assign title = "MSc theses" %}{% when "researcher" %}{% assign title = "Researchers" %}{% when "hosting" %}{% assign title = "Research hosting" %}{% else %}{% assign title = "Research mentorship" %}{% endcase %}
+  {% if level == "mentorship" or level == "hosting" or level == "researcher" %}{% assign flat = true %}{% else %}{% assign flat = false %}{% endif %}
+  {% assign short_html = "" %}{% assign full_html = "" %}
+  {% for status in statuses %}
+    {% if flat and status != "done" %}{% continue %}{% endif %}
+    {% capture rows %}{% for s in all %}{% if s.level != level %}{% continue %}{% endif %}{% if s.end %}{% assign st = "done" %}{% else %}{% assign st = "on" %}{% endif %}{% unless flat %}{% if st != status %}{% continue %}{% endif %}{% endunless %}{% include sv-row.html s=s %}{% endfor %}{% endcapture %}
+    {% capture cards %}{% for s in all %}{% if s.level != level %}{% continue %}{% endif %}{% if s.end %}{% assign st = "done" %}{% else %}{% assign st = "on" %}{% endif %}{% unless flat %}{% if st != status %}{% continue %}{% endif %}{% endunless %}{% include sv-card.html s=s %}{% endfor %}{% endcapture %}
+    {% assign check = rows | strip %}
+    {% if check == "" %}{% continue %}{% endif %}
+    {% if flat %}{% assign sub = "" %}{% elsif status == "on" %}{% assign sub = '<h3 class="sv-sub">Ongoing</h3>' %}{% else %}{% assign sub = '<h3 class="sv-sub">Completed</h3>' %}{% endif %}
+    {% capture short_html %}{{ short_html }}{{ sub }}<ul class="projlist svlist{% if level == 'mentorship' %} svlist--mentor{% endif %}">{{ rows }}</ul>{% endcapture %}
+    {% capture full_html %}{{ full_html }}{{ sub }}<div class="stu-group">{{ cards }}</div>{% endcapture %}
+  {% endfor %}
+  {% if short_html == "" %}{% continue %}{% endif %}
+  <h2>{{ title }}</h2>
+  <div class="svc-short">{{ short_html }}</div>
+  <div class="svc-full">{{ full_html }}</div>
+{% endfor %}
+</div>

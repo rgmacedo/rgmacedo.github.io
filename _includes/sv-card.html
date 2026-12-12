@@ -1,0 +1,8 @@
+{% assign s = include.s %}<article class="proj stu">
+  <header class="proj__head">
+    <h3 class="stu__name">{{ s.name }}</h3>
+    <span class="proj__years">{% include sv-years.html s=s %}</span>
+  </header>
+  <p class="proj__name">{% if s.level == "phd" or s.level == "msc" %}“{{ s.title }}”{% else %}{{ s.title }}{% endif %}</p>
+  {% if s.coadvisors or s.program %}<p class="proj__meta">{% if s.coadvisors %}Co-advised with {{ s.coadvisors }}{% endif %}{% if s.coadvisors and s.program %}<span class="sep"> · </span>{% endif %}{{ s.program }}</p>{% endif %}
+</article>

@@ -1,0 +1,1 @@
+{% assign done = include.all | minus: include.on %}{% if include.on > 0 %}{{ include.on }} ongoing{% endif %}{% if include.on > 0 and done > 0 %}, {% endif %}{% if done > 0 %}{{ done }} completed{% endif %}

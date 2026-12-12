@@ -396,7 +396,7 @@ button.chip { cursor: pointer; }
    One line of text with two inline dropdowns.                   */
 
 /* on pages with a filter/toggle line, the title sits right above it: no rule, tight gap */
-.main:has(#pub-filter, #view-toggle) .page-head {
+.main:has(#pub-filter, #view-toggle, .teach-role) .page-head {
   padding-bottom: 0;
   margin-bottom: .9rem;
   border-bottom: 0;
@@ -527,6 +527,66 @@ button.chip { cursor: pointer; }
 @media (max-width: 560px) {
   .prose .projlist li { grid-template-columns: 1fr auto; }
   .projlist__role { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* ---------- supervision & teaching pages ---------- */
+
+.prose .sv-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem .6rem;
+  margin: 1.4rem 0 0;
+  font-size: .95rem;
+  color: var(--ink-2);
+}
+.sv-summary strong { color: var(--ink); }
+.sv-summary .sep { color: var(--muted); }
+.sv-summary + .svc > h2:first-child { margin-top: 2rem; }
+
+.prose h3.sv-sub {
+  margin: 1.6rem 0 .6rem;
+  font: 500 .68rem/1.3 var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.prose .svc-short > h3.sv-sub:first-child,
+.prose .svc-full > h3.sv-sub:first-child { margin-top: 0; }
+
+/* TL;DR rows: name · title (one line) · years */
+.prose .svlist li { grid-template-columns: 12.5rem minmax(0, 1fr) auto; }
+.svrow__title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: .9rem;
+  color: var(--muted);
+}
+/* mentorships can list several names: stack names over topic */
+.prose .svlist--mentor li { grid-template-columns: minmax(0, 1fr) auto; row-gap: .1rem; }
+.svlist--mentor .svrow__title { grid-column: 1; grid-row: 2; white-space: normal; }
+.svlist--mentor .projlist__years { grid-column: 2; grid-row: 1; }
+
+/* Full view cards */
+.stu-group { margin-bottom: .4rem; }
+.prose .proj .stu__name {
+  margin: 0;
+  font: 600 1.02rem/1.35 var(--sans);
+  letter-spacing: 0;
+}
+.stu .proj__name { font-style: italic; }
+.stu.proj { padding: .9rem 0 1rem; }
+.stu.proj:first-child { padding-top: 0; }
+.stu .proj__meta { margin: 0; }
+
+.prose .teach-role { margin: 0 0 1.6rem; color: var(--ink-2); }
+.prose .teachlist li { grid-template-columns: 13rem 1fr auto; }
+
+@media (max-width: 560px) {
+  .prose .svlist li { grid-template-columns: minmax(0, 1fr) auto; }
+  .svlist .svrow__title { grid-column: 1 / -1; grid-row: 2; white-space: normal; }
+  .prose .teachlist li { grid-template-columns: 1fr auto; }
 }
 
 /* ---------- home page tweaks ---------- */

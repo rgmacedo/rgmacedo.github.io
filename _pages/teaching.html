@@ -3,10 +3,33 @@ layout: archive
 title: "Teaching"
 permalink: /teaching/
 author_profile: true
+# Courses, newest first. "end" can be left out for a course still being taught.
+role: Invited Assistant Professor (25%), University of Minho
+courses:
+  - name: Distributed Systems
+    program: LEI
+    level: BSc, 3rd year
+    start: 2020
+    end: 2026
+  - name: Data Storage Systems
+    program: MEI
+    level: MSc, 1st year
+    start: 2024
+    end: 2025
+  - name: Operating Systems
+    program: LEI & LCC
+    level: BSc, 2nd year
+    start: 2019
+    end: 2025
 ---
+<p class="teach-role">{{ page.role }}</p>
 
-{% include base_path %}
-
-{% for post in site.teaching reversed %}
-  {% include archive-single.html %}
+<ul class="projlist teachlist">
+{% for c in page.courses %}
+  <li>
+    <span class="projlist__acr">{% if c.url %}<a href="{{ c.url }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}</span>
+    <span class="projlist__role">{{ c.program }} · {{ c.level }}</span>
+    <span class="projlist__years">{{ c.start }} – {% if c.end %}{{ c.end }}{% else %}present{% endif %}</span>
+  </li>
 {% endfor %}
+</ul>

@@ -12,8 +12,11 @@ main:
   - title: "Projects"
     url: /projects/    
 
-  - title: "Supervision and Teaching"
-    url: /supervision/   
+  - title: "Supervision"
+    url: /supervision/
+
+  - title: "Teaching"
+    url: /teaching/
 
   - title: "Awards"
     url: /awards/    

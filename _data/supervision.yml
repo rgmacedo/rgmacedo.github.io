@@ -1,0 +1,329 @@
+# Students and mentees, rendered by _pages/supervisions.md (/supervision/).
+#
+# Per entry:
+#   name        (required) student name(s); for mentorships several names are fine
+#   level       (required) phd | msc | researcher | hosting | mentorship
+#                 researcher: research staff you supervise (e.g. research fellows)
+#                 hosting:    visiting researchers/students you hosted
+#   title       (required) thesis title, or research topic
+#   start       (required) year, e.g. 2025
+#   end         year it finished; leave out while ongoing
+#   year        for hosting only: the year of the visit (instead of start/end)
+#   coadvisors  e.g. "Cláudia Brito and João Paulo"
+#   program     e.g. "Doctoral Programme in Informatics, U. Minho"; for hosting,
+#               the visitor's home institution; for researchers, the position/grant
+#   hidden      true keeps the entry here without showing it
+#
+# Status is worked out from the years: "end" set = completed, otherwise ongoing
+# (a start after the current year is shown as "from <year>"). Newest first.
+
+# ------------------------------------------------------------------ PhD
+
+- name: Alexandre Fernandes
+  level: phd
+  title: Optimizing the Energy Efficiency of Modern Data Centers
+  coadvisors: Cláudia Brito
+  program: Doctoral Programme in Informatics, U. Minho
+  start: 2027
+
+- name: Daniel Pereira
+  level: phd
+  title: Rethinking Data Management Systems for the Modern Era
+  program: Doctoral Programme in Informatics, U. Minho
+  start: 2027
+
+- name: André Ferreira
+  level: phd
+  title: Improving Quality-of-Service and Performance for HPC Storage of Exascale Supercomputers
+  coadvisors: João Paulo
+  program: Doctoral Programme in Informatics, U. Minho
+  start: 2026
+
+- name: Fábio Souza
+  level: phd
+  title: Hybrid Data Processing and Storage across Cloud and HPC Environments
+  coadvisors: João Paulo
+  program: Doctoral Programme in Informatics, U. Minho
+  start: 2025
+
+- name: Rahma Nouaji
+  level: phd
+  title: Systems Optimizations for Machine Learning
+  coadvisors: Oana Balmau
+  program: Doctoral Programme in Computer Science, McGill University
+  start: 2024
+
+- name: José Pedro Peixoto
+  level: phd
+  title: Software-Managed Resource Disaggregation for Large-Scale HPC Infrastructures
+  coadvisors: João Paulo
+  program: Doctoral Programme in Informatics, U. Minho
+  start: 2024
+
+- name: Rúben Adão
+  level: phd
+  title: Heterogeneous Storage Management in Modern I/O Infrastructures
+  coadvisors: Oana Balmau and João Paulo
+  program: Doctoral Programme in Informatics, U. Minho
+  start: 2024
+
+# ------------------------------------------------------------------ MSc
+
+- name: André Miranda
+  level: msc
+  title: Distributed energy monitoring for large-scale environments
+  coadvisors: Cláudia Brito and Alexandre Fernandes
+  program: U. Minho
+  start: 2026
+
+- name: José Soares
+  level: msc
+  title: Storage optimizations for vector databases
+  program: U. Minho
+  start: 2026
+
+- name: Daniel Pereira
+  level: msc
+  title: "LegoKV: A key-value store for disaggregated environments"
+  coadvisors: Rúben Adão
+  program: U. Minho
+  start: 2025
+
+- name: Duarte Ribeiro
+  level: msc
+  title: Strict durability in LSM-based key-value stores
+  program: U. Minho
+  start: 2025
+
+- name: Júlio Pinto
+  level: msc
+  title: Energy control system for large-scale AI training
+  program: U. Minho
+  start: 2025
+
+- name: Rui Lopes
+  level: msc
+  title: Generalized storage tiering strategies
+  coadvisors: Miguel Matos (IST Lisboa)
+  program: U. Minho
+  start: 2025
+
+- name: Carlos Machado
+  level: msc
+  title: An NVMe-oriented I/O scheduler for reducing energy consumption
+  coadvisors: Cláudia Brito
+  program: U. Minho
+  start: 2024
+
+- name: Guilherme Fernandes
+  level: msc
+  title: Programmable and Adaptable User-level Storage Systems
+  coadvisors: João Paulo
+  program: U. Minho
+  start: 2023
+  hidden: true
+
+- name: Alberto Faria
+  level: msc
+  title: Software-Defined Storage Control for Containerized HPC Applications
+  coadvisors: João Paulo and António Sousa
+  start: 2020
+  hidden: true
+
+- name: Alexandre Fernandes
+  level: msc
+  title: Fine-grained and event-aware energy monitoring for large-scale computing infrastructures
+  coadvisors: Cláudia Brito
+  program: U. Minho
+  start: 2024
+  end: 2025
+
+- name: Miguel Braga
+  level: msc
+  title: Reducing energy consumption of AI training through phase-aware GPU frequency tuning
+  coadvisors: Cláudia Brito
+  program: U. Minho
+  start: 2024
+  end: 2025
+
+- name: Diana Rodrigues
+  level: msc
+  title: GPU Energy Control for Deep Learning Systems
+  coadvisors: Cláudia Brito and António Sousa
+  program: U. Minho
+  start: 2023
+  end: 2025
+
+- name: Mariana Amorim
+  level: msc
+  title: Energy Control Engine for SPDK-based Storage Systems
+  coadvisors: Cláudia Brito and João Paulo
+  program: U. Minho
+  start: 2023
+  end: 2025
+
+- name: José Pedro Fernandes
+  level: msc
+  title: Comprehensive Study of the Energy Impact of Key-value Stores
+  coadvisors: Cláudia Brito and António Sousa
+  program: U. Minho
+  start: 2023
+  end: 2025
+
+- name: Sara Pereira
+  level: msc
+  title: Towards Fine-grained, Holistic Energy Control in Large-Scale Computing Infrastructures
+  coadvisors: Carlos Baquero and Cláudia Brito
+  program: FEUP, U. Porto
+  start: 2023
+  end: 2024
+
+- name: Maria Ramos
+  level: msc
+  title: Reproducible Fault Injection in Local Storage Systems
+  coadvisors: João Paulo and Tânia Esteves
+  program: U. Minho
+  start: 2022
+  end: 2024
+
+- name: José Pedro Peixoto
+  level: msc
+  title: Towards Programmable and Adaptable Caches
+  coadvisors: João Paulo
+  program: U. Minho
+  start: 2022
+  end: 2024
+
+- name: Rúben Adão
+  level: msc
+  title: Co-designing Log-Structured Merge Key-Value Stores with a Non-Volatile Storage Hierarchy
+  coadvisors: João Paulo
+  program: U. Minho
+  start: 2022
+  end: 2024
+
+- name: Maria Beatriz Moreira
+  level: msc
+  title: Distributed I/O Optimizations for Deep Learning Training
+  coadvisors: João Paulo and Cláudia Brito
+  program: U. Minho
+  start: 2022
+  end: 2023
+
+- name: Alexandre Miranda
+  level: msc
+  title: Realistic Fault Assessment in SPDK
+  coadvisors: João Paulo
+  program: U. Minho
+  start: 2021
+  end: 2023
+
+- name: João Azevedo
+  level: msc
+  title: Realistic Fault Assessment for Distributed Storage Systems
+  coadvisors: João Paulo
+  program: U. Minho
+  start: 2021
+  end: 2022
+
+- name: Marco Dantas
+  level: msc
+  title: Accelerating Deep Learning Training on High-Performance Computing with Storage Tiering
+  coadvisors: João Paulo and Rui Oliveira
+  program: U. Minho
+  start: 2020
+  end: 2022
+
+- name: Cláudia Mendonça
+  level: msc
+  title: "PRISMA: A Prefetching Storage Middleware for Accelerating Deep learning Frameworks"
+  coadvisors: João Paulo and António Sousa
+  program: U. Minho
+  start: 2019
+  end: 2020
+
+- name: Diogo Leitão
+  level: msc
+  title: "RSafeFS: A Modular File System for Remote Storage"
+  coadvisors: João Paulo and José Orlando Pereira
+  program: U. Minho
+  start: 2019
+  end: 2020
+
+# ------------------------------------------------------------------ Researchers
+- name: Alexandre Fernandes
+  level: researcher
+  title: Energy-efficient systems for large-scale infrastructures.
+  program: Junior Researcher, CDMS and PATA projects
+  start: 2026
+  end: 2026
+
+# ------------------------------------------------------------------ Research hosting
+- name: Alexis Gonzalez
+  level: hosting
+  title: Rethinking storage systems for emerging I/O devices
+  program: PhD student, Florida International University
+  year: 2025
+  
+- name: Rahma Nouaji
+  level: hosting
+  title: I/O optimizations for large language models
+  program: PhD student, McGill University
+  year: 2024
+
+- name: Oana Balmau
+  level: hosting
+  title: Storage tiering for LSM-based key-value stores
+  program: Assistant Professor, McGill University
+  year: 2022
+
+# ------------------------------------------------------------------ Research mentorship
+
+- name: Edgar Araújo
+  level: mentorship
+  title: Comprehensive study of resource usage patterns in large-scale HPC infrastructures
+  coadvisors: José Pedro Peixoto
+  start: 2024
+  end: 2026
+
+- name: Daniel Pereira
+  level: mentorship
+  title: LSM-based key-value stores for disaggregated storage
+  start: 2024
+  end: 2025
+
+- name: Diana Rodrigues, José Pedro Fernandes, Mariana Amorim, and Sara Pereira
+  level: mentorship
+  title: Monitoring energy consumption with fine-granularity in data-centric applications
+  start: 2023
+  end: 2024
+
+- name: Francisco Neves and Guilherme Fernandes
+  level: mentorship
+  title: Metadata trace replayer for large-scale HPC file systems
+  start: 2023
+  end: 2024
+
+- name: Maria Beatriz Moreira and José Pedro Peixoto
+  level: mentorship
+  title: Programmable and adaptable storage data planes for data transformations
+  start: 2021
+  end: 2022
+
+- name: Rúben Adão
+  level: mentorship
+  title: Local data placement strategies
+  start: 2021
+  end: 2022
+
+- name: Susana Marques and Tomás Costa
+  level: mentorship
+  title: Benchmark for LSM-based Key-Value Stores
+  start: 2021
+  end: 2021
+
+- name: Diogo Ribeiro
+  level: mentorship
+  title: Storage tiering strategies in FUSE-based file systems
+  start: 2021
+  end: 2021

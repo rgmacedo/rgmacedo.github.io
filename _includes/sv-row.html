@@ -1,0 +1,5 @@
+{% assign s = include.s %}<li>
+  <span class="projlist__acr">{{ s.name }}</span>
+  <span class="svrow__title">{{ s.title }}</span>
+  <span class="projlist__years">{% include sv-years.html s=s %}</span>
+</li>
