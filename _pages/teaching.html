@@ -3,33 +3,32 @@ layout: archive
 title: "Teaching"
 permalink: /teaching/
 author_profile: true
-# Courses, newest first. "end" can be left out for a course still being taught.
+# Courses, newest first. Leave "end" out for a course you still teach ("present").
+# Optional per course: url (makes the name a link).
 role: Invited Assistant Professor (25%), University of Minho
 courses:
-  - name: Distributed Systems
-    program: LEI
-    level: BSc, 3rd year
-    start: 2020
-    end: 2026
+  - name: Advanced Computing Projects
+    program: Informatics Engineering Master’s (1st year) and Masters in Advanced Computing (1st year)
+    start: 2026
   - name: Data Storage Systems
-    program: MEI
-    level: MSc, 1st year
-    start: 2024
-    end: 2025
+    program: Informatics Engineering Master’s (1st year) and Masters in Advanced Computing (1st year)
+    start: 2025
+  - name: Distributed Systems
+    program: Bachelor’s in Informatics Engineering (LEI, 3rd year; formerly Integrated Master’s, MIEI)
+    start: 2020
   - name: Operating Systems
-    program: LEI & LCC
-    level: BSc, 2nd year
+    program: Bachelor’s in Informatics Engineering (LEI, 2nd year; formerly Integrated Master’s, MIEI)
     start: 2019
     end: 2025
 ---
 <p class="teach-role">{{ page.role }}</p>
 
-<ul class="projlist teachlist">
+<ul class="teachlist">
 {% for c in page.courses %}
   <li>
-    <span class="projlist__acr">{% if c.url %}<a href="{{ c.url }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}</span>
-    <span class="projlist__role">{{ c.program }} · {{ c.level }}</span>
+    <span class="teachlist__name">{% if c.url %}<a href="{{ c.url }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}</span>
     <span class="projlist__years">{{ c.start }} – {% if c.end %}{{ c.end }}{% else %}present{% endif %}</span>
+    <span class="teachlist__prog">{{ c.program }}</span>
   </li>
 {% endfor %}
 </ul>

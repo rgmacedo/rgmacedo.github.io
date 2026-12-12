@@ -1,0 +1,27 @@
+---
+layout: archive
+title: "Awards, Honors, and Scholarships"
+permalink: /awards/
+author_profile: true
+---
+{% comment %}
+  Generated from _data/awards.yml: edit that file to add or change awards.
+{% endcomment %}
+{% assign sections = "researcher|student|students" | split: "|" %}
+{% for key in sections %}
+  {% assign items = site.data.awards | where: "section", key %}
+  {% if items.size == 0 %}{% continue %}{% endif %}
+  <h2>{% case key %}{% when "researcher" %}As a researcher{% when "student" %}As a student{% else %}Awarded to my students{% endcase %}</h2>
+  <ul class="timeline awards">
+  {% for a in items %}
+    <li>
+      <time>{{ a.year }}</time>
+      <span>
+        {% if a.recipient %}<strong>{{ a.recipient }}</strong><span class="awards__line">{{ a.title }}{% if a.by %}<span class="sep"> · </span>{{ a.by }}{% endif %}</span>
+        {% else %}<strong>{% if a.link %}<a href="{{ a.link }}">{{ a.title }}</a>{% else %}{{ a.title }}{% endif %}</strong>{% if a.by %}<span class="awards__line">{{ a.by }}</span>{% endif %}{% endif %}
+        {% if a.detail %}<span class="awards__line awards__detail">{% if a.link %}<a href="{{ a.link }}">{{ a.detail }}</a>{% else %}{{ a.detail }}{% endif %}</span>{% endif %}
+      </span>
+    </li>
+  {% endfor %}
+  </ul>
+{% endfor %}

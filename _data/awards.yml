@@ -1,0 +1,94 @@
+# Awards, honors and scholarships, rendered by _pages/awards.html (/awards/).
+#
+# Per award:
+#   section    (required) researcher | student | students
+#                researcher: awards as a researcher
+#                student:    awards as a student
+#                students:   awards won by students you supervise
+#   year       (required)
+#   title      (required) award name, e.g. Best Poster Award
+#   by         venue or awarding organisation
+#   detail     extra line, e.g. the paper title or grant number
+#   recipient  for "students": the student's name (shown first)
+#   link       optional URL, e.g. /publications/#<bibtex key> for a paper
+# Keep entries newest first within each section.
+
+# ------------------------------------------------------------------ As a researcher
+
+- section: researcher
+  year: 2026
+  title: Best Junior Reviewer Award
+  by: 17th ACM/SPEC International Conference on Performance Engineering (ICPE)
+
+- section: researcher
+  year: 2026
+  title: Best Poster Award
+  by: EuroSys 2026
+  detail: "MinatoLoader: Accelerating Machine Learning Training Through Efficient Data Preprocessing"
+  link: /publications/#nouaji2026minatoloader
+
+- section: researcher
+  year: 2025
+  title: EU Innovation Radar
+  by: European Commission
+  detail: Energy efficiency monitoring tool listed as a key innovation, within the “Testing framework for AI energy efficiency”
+
+- section: researcher
+  year: 2023
+  title: Cor Baayen Early Career Researcher Award, Finalist
+  by: European Research Consortium for Informatics and Mathematics (ERCIM)
+
+# ------------------------------------------------------------------ As a student
+
+- section: student
+  year: 2021
+  title: Best Paper Runner-up
+  by: 14th ACM International Systems and Storage Conference (SYSTOR '21)
+  detail: "BDUS: Implementing Block Devices in User Space"
+  link: /publications/#faria2021bdus
+
+- section: student
+  year: 2021
+  title: Student Grant
+  by: 2021 USENIX Annual Technical Conference (ATC '21)
+
+- section: student
+  year: 2020
+  title: Student Grant
+  by: 14th USENIX Symposium on Operating Systems Design and Implementation (OSDI '20)
+
+- section: student
+  year: 2020
+  title: Merit Grant
+  by: Direção-Geral do Ensino Superior (DGES), Portugal
+
+- section: student
+  year: 2019
+  title: PhD Grant
+  by: Fundação para a Ciência e a Tecnologia (FCT), Portugal
+  detail: SFRH/BD/146059/2019
+
+- section: student
+  year: 2018
+  title: Excellence Scholarship
+  by: Universidade do Minho, Portugal
+
+# ------------------------------------------------------------------ Awarded to my students
+
+- section: students
+  year: 2025
+  recipient: José Pedro Peixoto
+  title: PhD Grant
+  by: Fundação para a Ciência e a Tecnologia (FCT), Portugal
+
+- section: students
+  year: 2024
+  recipient: Diana Rodrigues
+  title: OERN Masters Award
+  by: Ordem dos Engenheiros Região Norte, Portugal
+
+- section: students
+  year: 2024
+  recipient: Rúben Adão
+  title: PhD Grant
+  by: Fundação para a Ciência e a Tecnologia (FCT), Portugal

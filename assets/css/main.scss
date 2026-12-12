@@ -396,7 +396,7 @@ button.chip { cursor: pointer; }
    One line of text with two inline dropdowns.                   */
 
 /* on pages with a filter/toggle line, the title sits right above it: no rule, tight gap */
-.main:has(#pub-filter, #view-toggle, .teach-role) .page-head {
+.main:has(#pub-filter, #view-toggle, .teach-role, .awards) .page-head {
   padding-bottom: 0;
   margin-bottom: .9rem;
   border-bottom: 0;
@@ -581,13 +581,35 @@ button.chip { cursor: pointer; }
 .stu .proj__meta { margin: 0; }
 
 .prose .teach-role { margin: 0 0 1.6rem; color: var(--ink-2); }
-.prose .teachlist li { grid-template-columns: 13rem 1fr auto; }
+.prose .teachlist { list-style: none; padding: 0; margin: 0 0 1.2rem; }
+.prose .teachlist li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 1rem;
+  row-gap: .15rem;
+  align-items: baseline;
+  margin: 0;
+  padding: .8rem 0;
+  border-top: 1px solid var(--rule);
+}
+.prose .teachlist li:first-child { border-top: 0; padding-top: 0; }
+.teachlist__name { font-weight: 600; color: var(--ink); }
+.teachlist__prog { grid-column: 1 / -1; font-size: .9rem; color: var(--muted); line-height: 1.45; }
 
 @media (max-width: 560px) {
   .prose .svlist li { grid-template-columns: minmax(0, 1fr) auto; }
   .svlist .svrow__title { grid-column: 1 / -1; grid-row: 2; white-space: normal; }
-  .prose .teachlist li { grid-template-columns: 1fr auto; }
 }
+
+/* ---------- awards page ---------- */
+
+/* the title has no rule here: keep a modest gap before the first section */
+.main:has(.awards) .prose > h2:first-child { margin-top: 2rem; }
+.prose .awards li > span strong { color: var(--ink); font-weight: 600; }
+.awards__line { display: block; font-size: .9rem; color: var(--muted); }
+.awards__line .sep { color: var(--muted); }
+.awards__detail { font-style: italic; }
+.awards a { text-decoration-color: var(--rule); }
 
 /* ---------- home page tweaks ---------- */
 
