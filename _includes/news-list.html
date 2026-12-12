@@ -1,0 +1,22 @@
+{%- comment -%}
+  Renders news from _data/news.yml.
+    limit=N     show only the latest N items, in one list with "Mon YYYY" dates
+    (no limit)  show all items, grouped under year headings with "Mon" dates
+{%- endcomment -%}
+{%- if include.limit -%}
+<ul class="timeline news">
+{%- for n in site.data.news limit: include.limit -%}
+<li><time>{{ n.date | append: "-01" | date: "%b %Y" }}</time><span>{{ n.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span></li>
+{%- endfor -%}
+</ul>
+{%- else -%}
+{%- assign years = site.data.news | group_by_exp: "n", "n.date | slice: 0, 4" -%}
+{%- for y in years -%}
+<h2 id="y{{ y.name }}">{{ y.name }}</h2>
+<ul class="timeline news">
+{%- for n in y.items -%}
+<li><time>{{ n.date | append: "-01" | date: "%b" }}</time><span>{{ n.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span></li>
+{%- endfor -%}
+</ul>
+{%- endfor -%}
+{%- endif -%}

@@ -1,0 +1,173 @@
+# News items: the single source for the News page (/news/) and the
+# "Recent news" block on the home page (latest 5).
+#
+# Per item:
+#   date   (required) "YYYY-MM", quoted
+#   type   paper | award | talk | project | service | milestone
+#   text   (required) Markdown; links and *italics* work as usual
+# Keep items newest first.
+
+- date: "2026-09"
+  type: paper
+  text: |-
+    Our paper *"Watts Behind the Weights: Characterizing Energy Consumption of the AI Training Lifecycle in HPC"* was accepted at the [AI on HPC](https://ai-on-hpc.github.io/sc26/) workshop, co-located with [Supercomputing 2026](https://sc26.supercomputing.org/)! Big congratulations to the students (Alexandre Fernandes, Alícia Oliveira, Beatriz Cepa) who led this work!
+
+- date: "2026-08"
+  type: paper
+  text: |-
+    We have two new HPC papers! *"A Tale of Scale: Enabling Scalable and Holistic Storage QoS for Exascale HPC Systems"* at [Middleware 2026](https://middleware-conf.github.io/2026/) and *"Phoning Home: Repatriating output from cloud jobs with a user-level, provider-agnostic data transfer tool"* at [SBAC-PAD 2026](https://coco-arcos.github.io/sbac-pad2026/). Big congratulations to Mariana Miranda, Fabio Souza, and the rest of the team!
+
+- date: "2026-05"
+  type: award
+  text: |-
+    Our poster (related to the paper) *"MinatoLoader: Accelerating Machine Learning Training Through Efficient Data Preprocessing"* won one of the best poster awards! Big congratulations to [Rahma Nouaji](https://sites.google.com/view/rahma-nouaji/home) and the rest of the team!
+
+- date: "2026-01"
+  type: paper
+  text: |-
+    Our paper *"Holpaca: Holistic and Adaptable Cache Management for Shared Environments"* was accepted at [ICPE 2026](https://icpe2026.spec.org/). Big congratulations to José Pedro Peixoto and the rest of the team!
+
+- date: "2025-10"
+  type: paper
+  text: |-
+    Our paper *"MinatoLoader: Accelerating Machine Learning Training Through Efficient Data Preprocessing"* was accepted at [EuroSys 2026](https://2026.eurosys.org/). Big congratulations to [Rahma Nouaji](https://sites.google.com/view/rahma-nouaji/home) and the rest of the team!
+
+- date: "2025-08"
+  type: paper
+  text: |-
+    We have two papers accepted at the Workshop on Reliable Large-scale Data Management, co-located with SRDS 2025!
+
+- date: "2025-05"
+  type: paper
+  text: |-
+    Our paper *"Keigo: Co-designing Log-Structured Merge Key-Value Stores with a Non-Volatile, Concurrency-aware Storage Hierarchy"* was accepted at [VLDB 2025](https://vldb.org/2025/), in collaboration with [Oana Balmau](https://sites.google.com/view/oanabalmau) (and students) from McGill University! Congratulations to the team!
+
+- date: "2025-02"
+  type: talk
+  text: |-
+    I will give a **talk** on improving AI training energy efficiency at [CENTRA 8](https://www.globalcentra.org/centra8/)!
+
+- date: "2024-11"
+  type: project
+  text: |-
+    We have two new projects starting in 2025.
+
+- date: "2024-09"
+  type: paper
+  text: |-
+    Our paper *"Can Current SDS Controllers Scale to Modern HPC Infrastructures?"* was accepted at [Supercomputing Workshops 2024](https://sc24.supercomputing.org/)!
+
+- date: "2024-07"
+  type: talk
+  text: |-
+    I will give a **talk** about software-defined storage systems for HPC storage at [SIGHPC Computing Continuum](https://sighpc-continuum.acm.org/).
+
+- date: "2024-07"
+  type: paper
+  text: |-
+    Our paper *"When Amnesia Strikes: Understanding and Reproducing Data Loss Bugs with Fault Injection"* led by Maria Ramos and João Azevedo, and made in collaboration with [Jepsen](https://jepsen.io/) (Kyle Kingsbury), was accepted at [VLDB 2024](https://vldb.org/2024/)!
+
+- date: "2023-10"
+  type: paper
+  text: |-
+    Our paper *"Toward a practical and timely diagnosis of applications’ I/O behavior"* led by Tânia Esteves was accepted at the [IEEE Access](https://ieeeaccess.ieee.org/) journal.
+
+- date: "2023-06"
+  type: paper
+  text: |-
+    Our paper *"Diagnosing applications’ I/O behavior through system call observability"* led by Tânia Esteves was accepted at [DCDS Workshop](http://dcds.lasige.di.fc.ul.pt/), co-located with [IEEE/IFIP International Conference on Dependable Systems and Networks](https://dsn2023.dei.uc.pt/).
+
+- date: "2023-02"
+  type: paper
+  text: |-
+    Our paper *"Taming Metadata-intensive HPC Jobs Through Dynamic, Application-agnostic QoS Control"* was accepted at [IEEE/ACM CCGrid 2023](https://ccgrid2023.iisc.ac.in/). Available on [ArXiv](https://arxiv.org/abs/2302.06418).
+
+- date: "2023-01"
+  type: milestone
+  text: |-
+    I successfully defended my PhD. Thank you to all members of the jury (Professors Angelo Bilas, Luís Veiga, António Sousa, António Teixeira, João Fernandes, and João Paulo), to my advisors (Professor João Paulo and Professor José Pereira), my many collaborators, and to my family and friends.
+
+- date: "2022-07"
+  type: paper
+  text: |-
+    We have a new paper on Software-Defined Storage for modern HPC infrastructures, which was accepted at the [REX-IO Workshop](https://sites.google.com/view/rexio/home), co-located with [IEEE Cluster Conference](https://clustercomp.org/2022/).
+
+- date: "2022-06"
+  type: talk
+  text: |-
+    I will give a **talk** about user-level storage data planes at the [ENSD22](https://www.gsd.inesc-id.pt/~ENSD2022/) Encontro Nacional de Sistemas Distribuídos ([slides](https://rgmacedo.github.io/files/2022/ensd22/rgmacedo-presentation.pdf), [abstract](https://rgmacedo.github.io/files/2022/ensd22/rgmacedo-fast-abstract.pdf)).
+
+- date: "2022-05"
+  type: talk
+  text: |-
+    I will give a **talk** about user-level storage data planes at the [ADAC](https://adac.ornl.gov/) Applications Working Group Seminar ([slides](https://rgmacedo.github.io/files/2022/talks/rgmacedo-adac-webinar-presentation.pdf)).
+
+- date: "2022-05"
+  type: service
+  text: |-
+    I will serve on the **[Rex-IO '22](https://sites.google.com/view/rexio/home)** PC.
+
+- date: "2022-04"
+  type: talk
+  text: |-
+    I will give a **talk** on building user-level storage data planes at the [BigHPC Webinar Series](https://bighpc.wavecom.pt/webinar-2-user-level-software-defined-storage-data-planes/) ([video](https://www.youtube.com/watch?v=1RyYRtveEIM), [slides](https://rgmacedo.github.io/files/2022/talks/rgmacedo-bighpc-webinar-presentation.pdf)).
+
+- date: "2022-02"
+  type: paper
+  text: |-
+    Our paper *"Accelerating Deep Learning Training Through Transparent Storage Tiering"* was accepted at [ACM/IEEE CCGrid 2022](https://fcrlab.unime.it/ccgrid22/).
+
+- date: "2022-01"
+  type: paper
+  text: |-
+    Our paper *"PAIO: General, Portable I/O Optimizations With Minor Application Modifications"* was accepted at [USENIX FAST 2022](https://www.usenix.org/conference/fast22/).
+
+- date: "2021-12"
+  type: project
+  text: |-
+    The [PAStor project](https://pastor-project.github.io/) has come to an end. It was a great exploratory project, with strong set of publications.
+
+- date: "2021-08"
+  type: paper
+  text: |-
+    We have two new papers on Software-Defined Storage for Deep Learning, that were accepted at the [REX-IO Workshop](https://sites.google.com/view/rexio/home), co-located with [IEEE Cluster Conference](https://clustercomp.org/2021/).
+
+- date: "2021-06"
+  type: paper
+  text: |-
+    We have a new paper on ArXiv: [*"PAIO: A Software-Defined Storage Data Plane Framework"*](https://arxiv.org/abs/2106.03617).
+
+- date: "2021-05"
+  type: paper
+  text: |-
+    Our paper *"BDUS: Implementing Block Devices in User Space"* was accepted at [ACM SYSTOR 2021](https://www.systor.org/2021/).
+
+- date: "2020-10"
+  type: project
+  text: |-
+    The [PAStor project](https://pastor-project.github.io/) just kicked off.
+
+- date: "2020-10"
+  type: milestone
+  text: |-
+    I did my research internship at [AIST](https://www.aist.go.jp/index_en.html) during this summer (August - September).
+
+- date: "2020-04"
+  type: project
+  text: |-
+    The [BigHPC project](https://bighpc.wavecom.pt/) just kicked off.
+
+- date: "2020-02"
+  type: paper
+  text: |-
+    Our survey on [Software-Defined Storage](https://rgmacedo.github.io/files/2020/csur20-sds-survey/rgmacedo-csur20.pdf) systems was accepted at [ACM Computing Surveys](https://dl.acm.org/journal/csur) journal.
+
+- date: "2019-10"
+  type: award
+  text: |-
+    Honored to be awarded with a PhD scholarship from [Fundação para a Ciência e a Tecnologia (FCT)](https://www.fct.pt/index.phtml.en).
+
+- date: "2019-10"
+  type: talk
+  text: |-
+    Presented our work on Dynamically Programmable Background Tasks at [DRSS'19](http://drss.inesctec.pt/) (co-located with [SRDS 2019](https://srds2019.projet.liris.cnrs.fr/)).

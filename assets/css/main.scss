@@ -396,7 +396,7 @@ button.chip { cursor: pointer; }
    One line of text with two inline dropdowns.                   */
 
 /* on pages with a filter/toggle line, the title sits right above it: no rule, tight gap */
-.main:has(#pub-filter, #view-toggle, .teach-role, .awards) .page-head {
+.main:has(#pub-filter, #view-toggle, .teach-role, .awards, .news) .page-head {
   padding-bottom: 0;
   margin-bottom: .9rem;
   border-bottom: 0;
@@ -604,7 +604,7 @@ button.chip { cursor: pointer; }
 /* ---------- awards page ---------- */
 
 /* the title has no rule here: keep a modest gap before the first section */
-.main:has(.awards) .prose > h2:first-child { margin-top: 2rem; }
+.main:has(.awards, .news) .prose > h2:first-child { margin-top: 2rem; }
 .prose .awards li > span strong { color: var(--ink); font-weight: 600; }
 .awards__line { display: block; font-size: .9rem; color: var(--muted); }
 .awards__line .sep { color: var(--muted); }
