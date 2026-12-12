@@ -9,24 +9,73 @@ author_profile: true
   To add or change a publication, edit the .bib file and run:
       python3 scripts/bib2data.py
   which rewrites _data/publications.json (the data this page reads).
+
+  Two views: Selected (papers with selected = {true} in the .bib, the default)
+  and All (every paper by year, with the year/type filter from site.js).
 {% endcomment %}
-<div id="pub-filter" class="filter" hidden></div>
 {% assign me = site.author.name %}
-{% assign by_year = site.data.publications | group_by: "year" %}
+{% assign pubs = site.data.publications %}
+
+<div class="pubbar">
+  <p id="view-toggle" class="viewtoggle" role="group" aria-label="Level of detail">
+    <button type="button" data-view="short" aria-pressed="true">Selected</button>
+    <span aria-hidden="true">/</span>
+    <button type="button" data-view="full" aria-pressed="false">All</button>
+  </p>
+  <div id="pub-filter" class="filter" hidden></div>
+</div>
+
+{% comment %} counts for the summary line, by type {% endcomment %}
+{% assign types = "conference:conference paper:conference papers|journal:journal article:journal articles|workshop:workshop paper:workshop papers|thesis:thesis:theses|preprint:preprint:preprints" | split: "|" %}
+<p class="sv-summary pub-summary">
+{%- assign first = true -%}
+{%- for t in types -%}
+  {%- assign tp = t | split: ":" -%}
+  {%- assign n = pubs | where: "type", tp[0] | size -%}
+  {%- if n == 0 -%}{%- continue -%}{%- endif -%}
+  {%- unless first %}<span class="sep">·</span>{% endunless -%}
+  <span><strong>{{ n }}</strong> {% if n == 1 %}{{ tp[1] }}{% else %}{{ tp[2] }}{% endif %}</span>
+  {%- assign first = false -%}
+{%- endfor -%}
+</p>
+
+<div class="svc pubs" data-view="short">
+
+<div class="svc-short pubs-selected">
+{% assign selected = pubs | where: "selected", true %}
+{% for p in selected %}
+<article class="pub">
+  <div class="pub__venue">{{ p.short }} &rsquo;{{ p.year | slice: 2, 2 }}</div>
+  <div class="pub__body">
+    <p class="pub__title">{% if p.link != "" %}<a href="{{ p.link }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}{% if p.status %} <span class="pub__status">{{ p.status }}</span>{% endif %}{% if p.award %} <span class="pub__award">{{ p.award }}</span>{% endif %}</p>
+    <p class="pub__meta">{% for a in p.authors %}{% if a == me %}<strong>{{ a }}</strong>{% else %}{{ a }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}{% for l in p.links %}{% if l.kind == "pdf" or l.kind == "code" %}<span class="sep"> · </span><a href="{{ l.url }}">{{ l.label | replace: "Code · ", "Code: " }}</a>{% endif %}{% endfor %}</p>
+  </div>
+</article>
+{% endfor %}
+<p class="pubs-more"><a href="?view=full">All {{ pubs.size }} publications &rarr;</a></p>
+</div>
+
+<div class="svc-full pubs-all">
+{% assign by_year = pubs | group_by: "year" %}
 {% for group in by_year %}
 <h2 id="y{{ group.name }}">{{ group.name }}</h2>
 {% for p in group.items %}
-<p class="entry" id="{{ p.key }}" data-type="{{ p.type }}">
-  <strong>{{ p.title }}</strong><br>
-  {% for a in p.authors %}{% if a == me %}<strong>{{ a }}</strong>{% else %}{{ a }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}<br>
-  <em>{{ p.venue }}</em>
-  {% if p.note %}<br>{{ p.note }}{% endif %}
-  {% if p.award %}<br><span class="award">{{ p.award }}</span>{% endif %}
-  <span class="chips">
-    {% for l in p.links %}<a class="chip chip--{{ l.kind }}" href="{{ l.url }}">{{ l.label }}</a>
-    {% endfor %}<button type="button" class="chip chip--bib" aria-expanded="false" aria-controls="bib-{{ p.key }}">BibTeX</button>
-  </span>
-</p>
-<pre class="bibtex" id="bib-{{ p.key }}" hidden>{{ p.bibtex | xml_escape }}</pre>
+<article class="pub" id="{{ p.key }}" data-type="{{ p.type }}">
+  <div class="pub__venue">{{ p.short }}</div>
+  <div class="pub__body">
+    <p class="pub__title">{% if p.link != "" %}<a href="{{ p.link }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}{% if p.status %} <span class="pub__status">{{ p.status }}</span>{% endif %}{% if p.award %} <span class="pub__award">{{ p.award }}</span>{% endif %}</p>
+    <div class="pub__more">
+      <p class="pub__authors">{% for a in p.authors %}{% if a == me %}<strong>{{ a }}</strong>{% else %}{{ a }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+      <p class="pub__where">{{ p.venue }}{% if p.note %}<br>{{ p.note }}{% endif %}</p>
+      <span class="chips">
+        {% for l in p.links %}<a class="chip chip--{{ l.kind }}" href="{{ l.url }}">{{ l.label }}</a>
+        {% endfor %}<button type="button" class="chip chip--bib" aria-expanded="false" aria-controls="bib-{{ p.key }}">BibTeX</button>
+      </span>
+      <pre class="bibtex" id="bib-{{ p.key }}" hidden>{{ p.bibtex | xml_escape }}</pre>
+    </div>
+  </div>
+</article>
 {% endfor %}
 {% endfor %}
+</div>
+</div>

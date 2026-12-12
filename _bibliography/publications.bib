@@ -5,16 +5,21 @@
 %  website only (LaTeX ignores unknown fields):
 %
 %    pubtype   conference | journal | workshop | thesis | preprint  (filter type)
-%    status    e.g. {just accepted}  -- shown next to the venue
+%    status    e.g. {just accepted}  -- shown as a small tag next to the title
+%    venueshort  short venue label (left column); by default the acronym in
+%              parentheses at the end of booktitle/journal, e.g. (EuroSys)
+%    colocated workshops: the host conference, e.g. {IEEE ... Computing (CLUSTER)}
 %    award     e.g. {Best poster award}
 %    pdf       link to the PDF
 %    code      repository URL(s); several separated by commas
 %    slides, poster, video, website   links to extra material
 %    arxiv     arXiv identifier, e.g. {2509.10712}
 %    handle    repository handle URL (theses)
+%    selected  {true} lists the paper under Selected (the default view)
 %    hidden    {true} keeps the entry here but does not show it on the site
 %
-%  booktitle/journal hold the venue as it is displayed on the website.
+%  booktitle/journal hold the venue as it is displayed on the website; for a
+%  workshop, booktitle is the workshop and colocated its host conference.
 %  Entries are listed newest first; the site sorts by year, then file order.
 % ============================================================================
 
@@ -22,15 +27,18 @@
 % ---------------------------------------------------------------------------- 2027
 
 @inproceedings{michaud2027oppilot,
-  title     = {{Query-aware DVFS for GPU-Accelerated Relational Databases}},
+  title     = {{Query-Aware DVFS for GPU-Accelerated Relational Databases}},
   author    = {Olivier Michaud and Ricardo Macedo and Oana Balmau and Bettina Kemme},
   booktitle = {30th International Conference on Extending Database Technology (EDBT)},
   year      = {2027},
+  month     = apr,
+  pages     = {133--140},
+  publisher = {OpenProceedings.org},
+  isbn      = {978-3-89318-107-0},
+  doi       = {10.48786/edbt.2027.13},
   pubtype   = {conference},
-  status    = {just accepted},
-  pdf       = {https://rgmacedo.github.io/files/2027/edbt-oppilot/edbt27-oppilot.pdf},
-  code      = {https://github.com/OMichaud0/gpu-database-dvfs},
-  hidden    = {true}
+  pdf       = {https://openproceedings.org/2027/conf/edbt/paper-58.pdf},
+  code      = {https://github.com/OMichaud0/gpu-database-dvfs}
 }
 
 
@@ -41,10 +49,14 @@
   author    = {Mariana Miranda and Yusuke Tanimura and Jason Haga and Amit Ruhela and Stephen Lien Harrell and John Cazes and José Pereira and Ricardo Macedo and João Paulo},
   booktitle = {27th ACM International Middleware Conference (Middleware)},
   year      = {2026},
+  doi       = {10.1145/3801927.3858650},
+  pages     = {485--498},
+  publisher = {ACM},
+  month     = dec,
   pubtype   = {conference},
-  status    = {just accepted},
   pdf       = {https://rgmacedo.github.io/files/2026/middleware-shio/middleware26-shio.pdf},
-  code      = {https://github.com/dsrhaslab/shio}
+  code      = {https://github.com/dsrhaslab/shio},
+  selected  = {true}
 }
 
 @inproceedings{fernandes2026watts,
@@ -52,8 +64,11 @@
   author    = {Alexandre Fernandes and Alícia Oliveira and Beatriz Cepa and Cláudia Brito and Ricardo Macedo},
   booktitle = {International Conference for High Performance Computing, Networking, Storage, and Analysis Workshops (SC-W)},
   year      = {2026},
+  doi       = {10.1109/SCW72768.2026.00174},
+  pages     = {1360--1368},
+  publisher = {IEEE},
+  month     = nov,
   pubtype   = {workshop},
-  status    = {just accepted},
   pdf       = {https://rgmacedo.github.io/files/2026/supercomputingw-energystudy/scw26-energy-study.pdf},
   code      = {https://github.com/dsrhaslab/aionhpc2026-watts-behind-weights}
 }
@@ -63,18 +78,23 @@
   author    = {Fabio Souza and Daniel M. B. Sodré and João Paulo and Ricardo Macedo and Cristina Boeres and Vinod E. F. Rebello and Felipe A. Portella and Paulo J. B. Estrela and Renzo Q. Malini},
   booktitle = {38th IEEE/SBC International Symposium on Computer Architecture and High Performance Computing (SBAC-PAD)},
   year      = {2026},
+  doi       = {10.1109/SBAC-PAD70266.2026.00041},
+  pages     = {344--354},
+  publisher = {IEEE},
+  month     = oct,
   pubtype   = {conference},
-  status    = {just accepted},
   pdf       = {https://rgmacedo.github.io/files/2026/sbacpad-libsync/sbacpad26-libsync.pdf}
 }
 
 @article{saha2026fragment,
   title     = {{Fragment: Efficient DNN Checkpoint with Relaxed Model Consistency}},
   author    = {Manoj Saha and Yanzhao Wu and Cláudia Brito and Raju Rangaswami and João Paulo and Ricardo Macedo and Janki Bhimani},
-  journal   = {ACM Transactions on Architecture and Code Optimization (ACM TACO)},
+  journal   = {ACM Transactions on Architecture and Code Optimization (TACO)},
   volume    = {23},
   number    = {3},
   year      = {2026},
+  pages     = {1--26},
+  month     = aug,
   publisher = {ACM},
   doi       = {10.1145/3830082},
   pubtype   = {journal},
@@ -86,11 +106,14 @@
   author    = {José Pedro Peixoto and Alexis Gonzalez and Janki Bhimani and Raju Rangaswami and Cláudia Brito and João Paulo and Ricardo Macedo},
   booktitle = {17th ACM/SPEC International Conference on Performance Engineering (ICPE)},
   year      = {2026},
+  pages     = {378--390},
+  month     = may,
   publisher = {ACM},
   doi       = {10.1145/3777884.3797013},
   pubtype   = {conference},
   pdf       = {https://rgmacedo.github.io/files/2026/icpe-holpaca/icpe26-holpaca.pdf},
-  code      = {https://github.com/dsrhaslab/Holpaca}
+  code      = {https://github.com/dsrhaslab/Holpaca},
+  selected  = {true}
 }
 
 @inproceedings{nouaji2026minatoloader,
@@ -98,13 +121,16 @@
   author    = {Rahma Nouaji and Stella Bitchebe and Ricardo Macedo and Oana Balmau},
   booktitle = {21st European Conference on Computer Systems (EuroSys)},
   year      = {2026},
+  pages     = {2037--2053},
+  month     = apr,
   publisher = {ACM},
   doi       = {10.1145/3767295.3769376},
   pubtype   = {conference},
   award     = {Best poster award},
   pdf       = {https://rgmacedo.github.io/files/2026/eurosys-minatoloader/eurosys26-minatoloader.pdf},
   code      = {https://github.com/Rahm-no/MinatoLoader},
-  arxiv     = {2509.10712}
+  arxiv     = {2509.10712},
+  selected  = {true}
 }
 
 
@@ -117,17 +143,22 @@
   volume    = {18},
   number    = {9},
   year      = {2025},
+  pages     = {2872--2885},
+  publisher = {VLDB Endowment},
+  month     = may,
   doi       = {10.14778/3746405.3746414},
-  pubtype   = {journal},
+  pubtype   = {conference},
   pdf       = {https://rgmacedo.github.io/files/2025/vldb25-keigo/vldb25-keigo-adao.pdf},
   code      = {https://github.com/dsrhaslab/keigo},
-  arxiv     = {2506.14630}
+  arxiv     = {2506.14630},
+  selected  = {true}
 }
 
 @inproceedings{peixoto2025cachelib,
   title     = {{Idiosyncrasies of Programmable Caching Engines}},
   author    = {José Peixoto and Alexis Gonzalez and Janki Bhimani and Raju Rangaswami and Cláudia Brito and João Paulo and Ricardo Macedo},
-  booktitle = {IEEE International Symposium on Reliable Distributed Systems @ Workshop on Reliable Large-scale Data Management},
+  booktitle = {Workshop on Reliable Large-scale Data Management (WRLDM)},
+  colocated = {IEEE International Symposium on Reliable Distributed Systems (SRDS)},
   year      = {2025},
   pubtype   = {workshop},
   pdf       = {https://rgmacedo.github.io/files/2025/wrldm-cachelib/wrldm-cachelib-peixoto.pdf},
@@ -137,7 +168,8 @@
 @inproceedings{ferreira2025ddlcaching,
   title     = {{One Does Not Simply Cache: A Study on Distributed Caches for AI Training in HPC}},
   author    = {André Ferreira and Gonçalo Sousa and Amit Ruhela and John Cazes and Janki Bhimani and Raju Rangaswami and Ricardo Macedo and Cláudia Brito and João Paulo},
-  booktitle = {IEEE International Symposium on Reliable Distributed Systems @ Workshop on Reliable Large-scale Data Management},
+  booktitle = {Workshop on Reliable Large-scale Data Management (WRLDM)},
+  colocated = {IEEE International Symposium on Reliable Distributed Systems (SRDS)},
   year      = {2025},
   pubtype   = {workshop},
   pdf       = {https://rgmacedo.github.io/files/2025/wrldm-ddl-caching/wrldm-ddl-caching-ferreira.pdf}
@@ -151,6 +183,8 @@
   author    = {Mariana Miranda and Yusuke Tanimura and Jason Haga and Amit Ruhela and Stephen Lien Harrell and John Cazes and Ricardo Macedo and José Pereira and João Paulo},
   booktitle = {International Conference for High Performance Computing, Networking, Storage, and Analysis Workshops (SC-W)},
   year      = {2024},
+  pages     = {861--868},
+  month     = nov,
   publisher = {IEEE},
   doi       = {10.1109/SCW63240.2024.00123},
   pubtype   = {workshop},
@@ -165,10 +199,14 @@
   volume    = {17},
   number    = {11},
   year      = {2024},
+  pages     = {3017--3030},
+  publisher = {VLDB Endowment},
+  month     = jul,
   doi       = {10.14778/3681954.3681980},
-  pubtype   = {journal},
+  pubtype   = {conference},
   pdf       = {https://rgmacedo.github.io/files/2024/vldb24-lazyfs/vldb24-lazyfs-ramos.pdf},
-  code      = {https://github.com/dsrhaslab/lazyfs}
+  code      = {https://github.com/dsrhaslab/lazyfs},
+  selected  = {true}
 }
 
 
@@ -178,8 +216,10 @@
   title     = {{Toward a practical and timely diagnosis of applications' I/O behavior}},
   author    = {Tânia Esteves and Ricardo Macedo and Rui Oliveira and João Paulo},
   journal   = {IEEE Access},
+  venueshort = {IEEE Access},
   volume    = {11},
   year      = {2023},
+  pages     = {110184--110207},
   publisher = {IEEE},
   doi       = {10.1109/ACCESS.2023.3322104},
   pubtype   = {journal},
@@ -190,10 +230,12 @@
 @inproceedings{esteves2023diodsnw,
   title     = {{Diagnosing applications' I/O behavior through system call observability}},
   author    = {Tânia Esteves and Ricardo Macedo and Rui Oliveira and João Paulo},
-  booktitle = {IEEE/IFIP International Conference on Dependable Systems and Networks @ 5th Workshop on Data-Centric Dependability and Security},
+  booktitle = {5th Workshop on Data-Centric Dependability and Security},
+  colocated = {IEEE/IFIP International Conference on Dependable Systems and Networks (DSN)},
+  venueshort = {DSN-W},
   year      = {2023},
   publisher = {IEEE},
-  doi       = {10.1109/DSN.W58399.2023.00022},
+  doi       = {10.1109/DSN-W58399.2023.00022},
   pubtype   = {workshop},
   pdf       = {https://rgmacedo.github.io/files/2023/dsnw23-dio/dio-dsnw-esteves.pdf},
   code      = {https://github.com/dsrhaslab/dio},
@@ -205,13 +247,16 @@
   author    = {Ricardo Macedo and Mariana Miranda and Yusuke Tanimura and Jason Haga and Amit Ruhela and Stephen Lien Harrell and Richard Todd Evans and José Pereira and João Paulo},
   booktitle = {23rd IEEE/ACM International Symposium on Cluster, Cloud and Internet Computing (CCGrid)},
   year      = {2023},
+  pages     = {47--61},
+  month     = may,
   publisher = {IEEE},
   doi       = {10.1109/CCGrid57682.2023.00015},
   pubtype   = {conference},
   pdf       = {https://rgmacedo.github.io/files/2023/ccgrid23-padll/padll-ccgrid23-rgmacedo.pdf},
   slides    = {https://rgmacedo.github.io/files/2023/ccgrid23-padll/padll-ccgrid23-rgmacedo-slides.pdf},
   code      = {https://github.com/dsrhaslab/padll, https://github.com/dsrhaslab/cheferd},
-  arxiv     = {2302.06418}
+  arxiv     = {2302.06418},
+  selected  = {true}
 }
 
 @phdthesis{macedo2023phd,
@@ -232,8 +277,10 @@
 @inproceedings{macedo2022padll,
   title     = {{Protecting Metadata Servers From Harm Through Application-level I/O Control}},
   author    = {Ricardo Macedo and Mariana Miranda and Yusuke Tanimura and Jason Haga and Amit Ruhela and Stephen Lien Harrell and Richard Todd Evans and João Paulo},
-  booktitle = {IEEE International Conference in Cluster Computing @ 2nd Workshop on Re-envisioning Extreme-Scale I/O for Emerging Hybrid HPC Workloads (REX-IO)},
+  booktitle = {2nd Workshop on Re-envisioning Extreme-Scale I/O for Emerging Hybrid HPC Workloads (REX-IO)},
+  colocated = {IEEE International Conference on Cluster Computing (CLUSTER)},
   year      = {2022},
+  month     = sep,
   pages     = {573--580},
   publisher = {IEEE},
   doi       = {10.1109/CLUSTER51413.2022.00075},
@@ -248,6 +295,7 @@
   author    = {Marco Dantas and Diogo Leitão and Peter Cui and Ricardo Macedo and Xinlian Liu and Weijia Xu and João Paulo},
   booktitle = {22nd IEEE/ACM International Symposium on Cluster, Cloud and Internet Computing (CCGrid)},
   year      = {2022},
+  month     = may,
   pages     = {21--30},
   publisher = {IEEE},
   doi       = {10.1109/CCGrid54584.2022.00011},
@@ -262,6 +310,7 @@
   author    = {Ricardo Macedo and Yusuke Tanimura and Jason Haga and Vijay Chidambaram and José Pereira and João Paulo},
   booktitle = {20th USENIX Conference on File and Storage Technologies (FAST)},
   year      = {2022},
+  month     = feb,
   pages     = {413--428},
   isbn      = {978-1-939133-26-7},
   address   = {Santa Clara, CA},
@@ -273,7 +322,8 @@
   poster    = {https://rgmacedo.github.io/files/2022/fast22-paio/paio-poster.pdf},
   video     = {https://www.youtube.com/watch?v=o9DvOiWp4dI},
   code      = {https://github.com/dsrhaslab/paio},
-  arxiv     = {2106.03617}
+  arxiv     = {2106.03617},
+  selected  = {true}
 }
 
 
@@ -282,8 +332,10 @@
 @inproceedings{faria2021pav,
   title     = {{Pods-as-Volumes: Effortlessly Integrating Storage Systems and Middleware into Kubernetes}},
   author    = {Alberto Faria and Ricardo Macedo and João Paulo},
-  booktitle = {22nd ACM/IFIP International Middleware Conference @ 7th International Workshop on Container Technologies and Container Clouds},
+  booktitle = {7th International Workshop on Container Technologies and Container Clouds (WoC)},
+  colocated = {22nd ACM/IFIP International Middleware Conference (Middleware)},
   year      = {2021},
+  month     = dec,
   pages     = {1--6},
   publisher = {ACM},
   doi       = {10.1145/3493649.3493653},
@@ -294,8 +346,10 @@
 @inproceedings{macedo2021prisma,
   title     = {{The Case for Storage Optimization Decoupling in Deep Learning Frameworks}},
   author    = {Ricardo Macedo and Cláudia Correia and Marco Dantas and Cláudia Brito and Weijia Xu and Yusuke Tanimura and Jason Haga and João Paulo},
-  booktitle = {IEEE International Conference in Cluster Computing @ 1st Workshop on Re-envisioning Extreme-Scale I/O for Emerging Hybrid HPC Workloads (REX-IO)},
+  booktitle = {1st Workshop on Re-envisioning Extreme-Scale I/O for Emerging Hybrid HPC Workloads (REX-IO)},
+  colocated = {IEEE International Conference on Cluster Computing (CLUSTER)},
   year      = {2021},
+  month     = sep,
   pages     = {649--656},
   publisher = {IEEE},
   doi       = {10.1109/Cluster48925.2021.00096},
@@ -308,8 +362,10 @@
 @inproceedings{dantas2021monarch,
   title     = {{Monarch: Hierarchical Storage Management for Deep Learning Frameworks}},
   author    = {Marco Dantas and Diogo Leitão and Cláudia Correia and Ricardo Macedo and Weijia Xu and João Paulo},
-  booktitle = {IEEE International Conference in Cluster Computing @ 1st Workshop on Re-envisioning Extreme-Scale I/O for Emerging Hybrid HPC Workloads (REX-IO)},
+  booktitle = {1st Workshop on Re-envisioning Extreme-Scale I/O for Emerging Hybrid HPC Workloads (REX-IO)},
+  colocated = {IEEE International Conference on Cluster Computing (CLUSTER)},
   year      = {2021},
+  month     = sep,
   pages     = {657--663},
   publisher = {IEEE},
   doi       = {10.1109/Cluster48925.2021.00097},
@@ -339,6 +395,8 @@
   booktitle = {14th ACM International System and Storage Conference (SYSTOR)},
   series    = {SYSTOR '21},
   year      = {2021},
+  pages     = {1--11},
+  month     = jun,
   articleno = {8},
   numpages  = {11},
   publisher = {ACM},
@@ -347,7 +405,8 @@
   award     = {Best paper runner-up},
   pdf       = {https://rgmacedo.github.io/files/2021/systor21-bdus/bdus-paper.pdf},
   slides    = {https://rgmacedo.github.io/files/2021/systor21-bdus/bdus-slides.pdf},
-  code      = {https://github.com/albertofaria/bdus}
+  code      = {https://github.com/albertofaria/bdus},
+  selected  = {true}
 }
 
 
@@ -357,6 +416,7 @@
   title     = {{A Survey and Classification of Software-Defined Storage Systems}},
   author    = {Ricardo Macedo and João Paulo and José Pereira and Alysson Bessani},
   journal   = {ACM Computing Surveys},
+  venueshort = {CSUR},
   volume    = {53},
   number    = {3},
   articleno = {48},
@@ -366,7 +426,8 @@
   publisher = {ACM},
   doi       = {10.1145/3385896},
   pubtype   = {journal},
-  pdf       = {https://dl.acm.org/doi/10.1145/3385896?cid=99659535288}
+  pdf       = {https://dl.acm.org/doi/10.1145/3385896?cid=99659535288},
+  selected  = {true}
 }
 
 
@@ -375,8 +436,10 @@
 @inproceedings{macedo2019backgroundtasks,
   title     = {{A Case for Dynamically Programmable Storage Background Tasks}},
   author    = {Ricardo Macedo and Alberto Faria and João Paulo and José Pereira},
-  booktitle = {38th International Symposium on Reliable Distributed Systems Workshops @ 1st Workshop on Distributed and Reliable Storage Systems},
+  booktitle = {1st Workshop on Distributed and Reliable Storage Systems (DRSS)},
+  colocated = {38th International Symposium on Reliable Distributed Systems (SRDS)},
   year      = {2019},
+  month     = oct,
   pages     = {7--12},
   publisher = {IEEE},
   doi       = {10.1109/SRDSW49218.2019.00009},
@@ -389,8 +452,10 @@
 @inproceedings{esteves2019trustfs,
   title     = {{TrustFS: An SGX-Enabled Stackable File System Framework}},
   author    = {Tânia Esteves and Ricardo Macedo and Alberto Faria and Bernardo Portela and João Paulo and José Pereira and Danny Harnik},
-  booktitle = {38th International Symposium on Reliable Distributed Systems Workshops @ 1st Workshop on Distributed and Reliable Storage Systems},
+  booktitle = {1st Workshop on Distributed and Reliable Storage Systems (DRSS)},
+  colocated = {38th International Symposium on Reliable Distributed Systems (SRDS)},
   year      = {2019},
+  month     = oct,
   pages     = {25--30},
   publisher = {IEEE},
   doi       = {10.1109/SRDSW49218.2019.00012},
@@ -406,6 +471,7 @@
   author    = {Ricardo Macedo and João Paulo and Rogério Pontes and Bernardo Portela and Tiago Oliveira and Miguel Matos and Rui Oliveira},
   booktitle = {36th International Symposium on Reliable Distributed Systems (SRDS)},
   year      = {2017},
+  month     = sep,
   pages     = {11--20},
   publisher = {IEEE},
   doi       = {10.1109/SRDS.2017.10},

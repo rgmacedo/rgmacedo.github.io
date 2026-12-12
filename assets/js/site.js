@@ -145,6 +145,9 @@
       if (b) setView(b.dataset.view, true);
     });
     if (new URLSearchParams(location.search).get("view") === "full") setView("full", false);
+    // a link to an entry that only the full view shows (e.g. /publications/#key) opens that view
+    var target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target && target.closest(".svc-full")) { setView("full", false); target.scrollIntoView(); }
   }
 
   // ---- publications filter (year × type) ----------------------------------
@@ -167,12 +170,12 @@
 
     // collect entries with the year from the nearest preceding <h2>
     var pubs = [], year = null, heading = null;
-    Array.prototype.forEach.call(document.querySelectorAll(".prose > h2, .prose > p.entry"), function (n) {
+    Array.prototype.forEach.call(document.querySelectorAll(".pubs-all > h2, .pubs-all > .pub"), function (n) {
       if (n.nodeName === "H2") { year = n.textContent.trim(); n._pubs = []; n._isYear = /^\d{4}$/.test(year); heading = n; return; }
       if (!year) return;
-      var em = n.querySelector(":scope > em");
+      var where = n.querySelector(".pub__where");
       var pub = { el: n, year: year, heading: heading,
-                  type: n.getAttribute("data-type") || inferType(em ? em.textContent : "") };
+                  type: n.getAttribute("data-type") || inferType(where ? where.textContent : "") };
       heading._pubs.push(pub);
       pubs.push(pub);
     });
@@ -187,7 +190,7 @@
     if (state.year !== "all" && years.indexOf(state.year) === -1) state.year = "all";
     if (state.type !== "all" && !types.some(function (t) { return t[0] === state.type; })) state.type = "all";
 
-    // one line: "Showing [All years ▾] [All types ▾] · 27 publications"
+    // one line: "Showing [All years ▾] [All types ▾]" (+ "· 5 of 27" when filtered)
     function select(key, label, allText, options) {
       var s = document.createElement("select");
       s.className = "filter__select";
@@ -228,6 +231,7 @@
       return pubs.filter(function (p) { return matches(p, s); }).length;
     }
 
+    var measure = document.createElement("canvas").getContext("2d");
     function render(push) {
       var shown = 0;
       pubs.forEach(function (p) {
@@ -236,12 +240,18 @@
         if (on) shown++;
         else closeBib(p.el);
       });
-      Array.prototype.forEach.call(document.querySelectorAll(".prose > h2"), function (h) {
+      Array.prototype.forEach.call(document.querySelectorAll(".pubs-all > h2"), function (h) {
         if (h._pubs && h._pubs.length) h.hidden = !h._pubs.some(function (p) { return !p.el.hidden; });
+        // the first paper still shown under a year gets no divider above it
+        if (h._pubs) {
+          var lead = null;
+          h._pubs.forEach(function (p) { if (!lead && !p.el.hidden) lead = p; p.el.classList.remove("is-lead"); });
+          if (lead) lead.el.classList.add("is-lead");
+        }
       });
       // the first visible year heading sits closer to the filter line
       var firstShown = true;
-      Array.prototype.forEach.call(document.querySelectorAll(".prose > h2"), function (h) {
+      Array.prototype.forEach.call(document.querySelectorAll(".pubs-all > h2"), function (h) {
         h.classList.toggle("is-first", firstShown && !h.hidden);
         if (!h.hidden) firstShown = false;
       });
@@ -252,21 +262,21 @@
         });
       });
       // size each dropdown to its selected text, so the line reads like a sentence
+      // (measured on a canvas, which also works while the filter is hidden)
       [yearSel, typeSel].forEach(function (sel) {
-        var probe = document.createElement("span");
-        probe.className = "filter__probe";
-        probe.textContent = sel.options[sel.selectedIndex].textContent;
-        el.appendChild(probe);
-        sel.style.width = Math.ceil(probe.getBoundingClientRect().width) + 16 + "px";
-        el.removeChild(probe);
+        var cs = getComputedStyle(sel);
+        measure.font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
+        var w = measure.measureText(sel.options[sel.selectedIndex].textContent).width;
+        sel.style.width = Math.ceil(w) + 16 + "px";
       });
-      status.textContent = " \u00b7 " + (shown === pubs.length ? pubs.length : shown + " of " + pubs.length) + " publications";
+      // the summary line under the bar has the totals; here only say what a filter leaves
+      status.textContent = shown === pubs.length ? "" : " \u00b7 " + shown + " of " + pubs.length;
       empty.hidden = shown !== 0;
 
       if (push) {
-        var q = new URLSearchParams();
-        if (state.year !== "all") q.set("year", state.year);
-        if (state.type !== "all") q.set("type", state.type);
+        var q = new URLSearchParams(location.search);   // keep other params (view=full)
+        if (state.year !== "all") q.set("year", state.year); else q.delete("year");
+        if (state.type !== "all") q.set("type", state.type); else q.delete("type");
         var qs = q.toString();
         history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
       }

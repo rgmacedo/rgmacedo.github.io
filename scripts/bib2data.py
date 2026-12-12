@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Convert _bibliography/publications.bib into _data/publications.json.
 
-The Publications page (_pages/publications.md) is rendered from the JSON file,
+The Publications page (_pages/publications.html) is rendered from the JSON file,
 so after editing the .bib run:
 
     python3 scripts/bib2data.py
@@ -23,7 +23,7 @@ OUT = ROOT / "_data" / "publications.json"
 # Fields used by the website only; they are left out of the exported BibTeX.
 SITE_FIELDS = {
     "pubtype", "status", "award", "pdf", "code", "slides", "poster", "video",
-    "website", "arxiv", "handle", "hidden",
+    "website", "arxiv", "handle", "hidden", "venueshort", "colocated", "selected",
 }
 PUBTYPES = {"conference", "journal", "workshop", "thesis", "preprint"}
 MONTHS = {m: m.capitalize() for m in
@@ -164,21 +164,39 @@ def venue_line(etype, f):
         venue = f"Master's thesis, {f.get('school', '')}"
     else:
         venue = f.get("booktitle") or f.get("journal") or f.get("howpublished") or ""
+        if f.get("colocated"):
+            venue += f", co-located with {f['colocated']}"
         if f.get("volume"):
             venue += f", {f['volume']}"
             if f.get("number"):
                 venue += f" ({f['number']})"
-    if f.get("status"):
-        venue += f" ({f['status']})"
     venue += f", {f.get('year', '')}"
     if f.get("language"):
         venue += f" ({f['language']})"
     return venue
 
 
+def venue_short(etype, f):
+    """Short label for the left column: explicit venueshort, else the acronym
+    in parentheses at the end of the venue, e.g. "... Systems (EuroSys)"."""
+    if f.get("venueshort"):
+        return f["venueshort"]
+    if etype == "phdthesis":
+        return "PhD thesis"
+    if etype == "mastersthesis":
+        return "MSc thesis"
+    if f.get("pubtype") == "preprint" and f.get("arxiv"):
+        return "arXiv"
+    m = re.search(r"\(([^()]+)\)\s*$", f.get("booktitle") or f.get("journal") or "")
+    return m.group(1) if m else ""
+
+
 def export_bibtex(e):
     """A clean BibTeX entry for citation: standard fields only."""
     fields = [(k, v) for k, v in e["fields"].items() if k not in SITE_FIELDS]
+    if e["fields"].get("colocated"):              # booktitle names the host too
+        fields = [(k, f"{v}, co-located with {e['fields']['colocated']}" if k == "booktitle" else v)
+                  for k, v in fields]
     width = max(len(k) for k, _ in fields)
     body = ",\n".join(
         f"  {k.ljust(width)} = {v if k == 'month' and v.isalpha() and len(v) == 3 else '{' + v + '}'}"
@@ -225,10 +243,16 @@ def to_record(e, order):
         "title": f["title"],
         "authors": split_authors(raw["author"]),
         "venue": venue_line(e["type"], f),
+        "short": venue_short(e["type"], f),
         "links": links,
         "bibtex": export_bibtex(e),
     }
-    for opt in ("award", "note"):
+    if not rec["short"]:
+        raise BibError(f"entry {key}: no acronym in parentheses at the end of the venue; add venueshort")
+    rec["link"] = (links[0]["url"] if links and links[0]["kind"] in ("pdf", "doi", "arxiv") else "")
+    if f.get("selected", "").strip().lower() == "true":
+        rec["selected"] = True
+    for opt in ("award", "note", "status"):
         if f.get(opt):
             rec[opt] = f[opt]
     return rec
