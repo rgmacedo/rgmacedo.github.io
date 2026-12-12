@@ -1,0 +1,37 @@
+---
+layout: archive
+title: "Projects & Funding"
+permalink: /projects/
+author_profile: true
+---
+{% comment %}
+  Generated from _data/projects.yml: edit that file to add or change projects.
+  Sections: projects where the role contains "PI" (PI, Co-PI, Local PI), then
+  all others. In each section, ongoing projects (no "end") come before past ones.
+{% endcomment %}
+<p id="view-toggle" class="viewtoggle" role="group" aria-label="Level of detail">
+  <button type="button" data-view="short" aria-pressed="true">TL;DR</button>
+  <span aria-hidden="true">/</span>
+  <button type="button" data-view="full" aria-pressed="false">Full list</button>
+</p>
+
+{% assign sections = "pi|researcher" | split: "|" %}
+<div class="svc" data-view="short">
+{% for key in sections %}
+  <h2>{% if key == "pi" %}As PI{% else %}As Researcher{% endif %}</h2>
+
+  {% for view in (1..2) %}
+  {% if view == 1 %}<ul class="projlist svc-short">{% else %}<div class="svc-full">{% endif %}
+    {% for pass in (1..2) %}
+      {% for p in site.data.projects %}
+        {% if p.role contains 'PI' %}{% assign is_pi = "pi" %}{% else %}{% assign is_pi = "researcher" %}{% endif %}
+        {% if is_pi != key %}{% continue %}{% endif %}
+        {% if pass == 1 and p.end %}{% continue %}{% endif %}
+        {% if pass == 2 and p.end == nil %}{% continue %}{% endif %}
+        {% if view == 1 %}{% include project-row.html p=p %}{% else %}{% include project-card.html p=p %}{% endif %}
+      {% endfor %}
+    {% endfor %}
+  {% if view == 1 %}</ul>{% else %}</div>{% endif %}
+  {% endfor %}
+{% endfor %}
+</div>

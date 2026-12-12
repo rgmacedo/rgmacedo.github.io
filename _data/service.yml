@@ -42,6 +42,11 @@
 - title: Program Committee · Conferences
   items:
     - year: 2027
+      acronym: SC
+      name: International Conference for High Performance Computing, Networking, Storage, and Analysis
+      label: SC
+      url: https://sc27.supercomputing.org/
+    - year: 2027
       acronym: IPDPS
       name: 41st IEEE International Parallel and Distributed Processing Symposium
       label: IEEE IPDPS
@@ -56,6 +61,11 @@
       name: 18th ACM/SPEC International Conference on Performance Engineering
       label: ACM/SPEC ICPE
       url: https://icpe2027.spec.org/
+    - year: 2027
+      acronym: CCGrid
+      name: 27th IEEE International Symposium on Cluster, Cloud, and Internet Computing
+      label: IEEE CCGrid
+      url: https://hpcclab.org/ccgrid27/
     - year: 2027
       acronym: SCA
       name: Supercomputing Asia
@@ -111,6 +121,12 @@
 
 - title: Program Committee · Workshops
   items:
+    - year: 2027
+      acronym: EuroSys
+      name: 22nd ACM European Conference on Computer Systems
+      label: EuroSys
+      track: Poster track
+      tag: posters
     - year: 2026
       acronym: REX-IO
       name: 6th Workshop on Re-envisioning Extreme-Scale I/O for Emerging Hybrid HPC Workloads, co-located with ACM HPDC
