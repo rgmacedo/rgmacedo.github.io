@@ -14,7 +14,7 @@ redirect_from:
 
 I am an **Assistant Researcher** at [INESC TEC](https://www.inesctec.pt/en) and an **Invited Assistant Professor** at the [University of Minho](https://www.uminho.pt/EN), where I work on **storage** and **operating systems** in the [Distributed Storage Research (DSR)](https://dsr-haslab.github.io/) team at INESC TEC. Together with my team, I design building blocks that meet the *performance*, *reliability*, and *sustainability* needs of modern large-scale infrastructures, from cloud datacenters to HPC supercomputers.
 
-<p class="note"><strong>Prospective PhD students and postdocs:</strong> I do not have open positions for PhD students for Fall 2027. Postdocs who bring their own funding (e.g., MSCA or FCT fellowships) are welcome to reach out. Please <a href="{{ site.baseurl }}/prospective/">read this</a> before sending an email.</p>
+<p class="note"><strong>Prospective PhD students and postdocs:</strong> I do not have open positions for PhD students for Fall 2027. Postdocs who bring their own funding are welcome to reach out. Please <a href="{{ site.baseurl }}/prospective/">read this</a> before sending an email.</p>
 
 Recent news
 ===
