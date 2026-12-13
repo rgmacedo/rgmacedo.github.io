@@ -128,25 +128,25 @@
       track: Poster track
       tag: posters
     - year: 2026
-      acronym: REX-IO
-      name: 6th Workshop on Re-envisioning Extreme-Scale I/O for Emerging Hybrid HPC Workloads, co-located with ACM HPDC
-      label: REX-IO
-      url: https://sites.google.com/view/rexio/home
+      acronym: CHEOPS
+      name: Sixth Workshop on Challenges and Opportunities of Efficient and Performant Storage Systems, co-located with ACM EuroSys
+      label: CHEOPS
+      url: https://cheops-workshop.github.io/
     - year: 2026
       acronym: INSYDE
       name: Workshop on Intelligent System Design, co-located with ACM EuroSys
       label: INSYDE
       url: https://sites.google.com/view/insyde-eurosys26
     - year: 2026
-      acronym: CHEOPS
-      name: Sixth Workshop on Challenges and Opportunities of Efficient and Performant Storage Systems, co-located with ACM EuroSys
-      label: CHEOPS
-      url: https://cheops-workshop.github.io/
-    - year: 2026
       acronym: ESSA
       name: 7th Workshop on Extreme-Scale Storage and Analysis, co-located with IEEE IPDPS
       label: ESSA
       url: https://sites.google.com/view/essa-2026
+    - year: 2026
+      acronym: REX-IO
+      name: 6th Workshop on Re-envisioning Extreme-Scale I/O for Emerging Hybrid HPC Workloads, co-located with ACM HPDC
+      label: REX-IO
+      url: https://sites.google.com/view/rexio/home
     - year: 2026
       acronym: CLUSTER
       name: IEEE International Conference on Cluster Computing
