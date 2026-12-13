@@ -95,11 +95,6 @@
         "kind": "doi",
         "label": "DOI 10.1109/SCW72768.2026.00174",
         "url": "https://doi.org/10.1109/SCW72768.2026.00174"
-      },
-      {
-        "kind": "code",
-        "label": "Code",
-        "url": "https://github.com/dsrhaslab/aionhpc2026-watts-behind-weights"
       }
     ],
     "bibtex": "@inproceedings{fernandes2026watts,\n  title     = {{Watts Behind the Weights: Characterizing Energy Consumption of the AI Training Lifecycle in HPC}},\n  author    = {Alexandre Fernandes and Alícia Oliveira and Beatriz Cepa and Cláudia Brito and Ricardo Macedo},\n  booktitle = {International Conference for High Performance Computing, Networking, Storage, and Analysis Workshops (SC-W)},\n  year      = {2026},\n  doi       = {10.1109/SCW72768.2026.00174},\n  pages     = {1360--1368},\n  publisher = {IEEE},\n  month     = Nov\n}",
@@ -921,7 +916,7 @@
       {
         "kind": "website",
         "label": "Website",
-        "url": "https://rgmacedo.github.io/drss19-website/"
+        "url": "https://web.archive.org/web/20240624172742/https://rgmacedo.github.io/drss19-website/"
       }
     ],
     "bibtex": "@inproceedings{macedo2019backgroundtasks,\n  title     = {{A Case for Dynamically Programmable Storage Background Tasks}},\n  author    = {Ricardo Macedo and Alberto Faria and João Paulo and José Pereira},\n  booktitle = {1st Workshop on Distributed and Reliable Storage Systems (DRSS), co-located with 38th International Symposium on Reliable Distributed Systems (SRDS)},\n  year      = {2019},\n  month     = Oct,\n  pages     = {7--12},\n  publisher = {IEEE},\n  doi       = {10.1109/SRDSW49218.2019.00009}\n}",

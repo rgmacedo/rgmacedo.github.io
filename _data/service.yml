@@ -232,12 +232,12 @@
       acronym: DSN
       name: IEEE/IFIP International Conference on Dependable Systems and Networks
       label: DSN
-      url: https://dsn2021.ntu.edu.tw/
+      url: https://web.archive.org/web/20250716065522/http://dsn2021.ntu.edu.tw/
     - year: 2021
       acronym: ICDCS
       name: IEEE International Conference on Distributed Computing Systems
       label: ICDCS
-      url: https://icdcs2021.us/
+      url: https://web.archive.org/web/20260720154737/https://icdcs2021.us/
     - year: 2019
       acronym: SRDS
       name: IEEE International Symposium on Reliable Distributed Systems
@@ -252,4 +252,4 @@
       acronym: Middleware
       name: ACM/IFIP International Middleware Conference
       label: Middleware
-      url: http://2018.middleware-conference.org/
+      url: https://web.archive.org/web/20241104052726/http://2018.middleware-conference.org/

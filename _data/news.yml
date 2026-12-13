@@ -80,7 +80,7 @@
 - date: "2023-02"
   type: paper
   text: |-
-    Our paper *"Taming Metadata-intensive HPC Jobs Through Dynamic, Application-agnostic QoS Control"* was accepted at [IEEE/ACM CCGrid 2023](https://ccgrid2023.iisc.ac.in/). Available on [ArXiv](https://arxiv.org/abs/2302.06418).
+    Our paper *"Taming Metadata-intensive HPC Jobs Through Dynamic, Application-agnostic QoS Control"* was accepted at [IEEE/ACM CCGrid 2023](https://web.archive.org/web/20240724232654/https://ccgrid2023.iisc.ac.in/). Available on [ArXiv](https://arxiv.org/abs/2302.06418).
 
 - date: "2023-01"
   type: milestone
@@ -115,7 +115,7 @@
 - date: "2022-02"
   type: paper
   text: |-
-    Our paper *"Accelerating Deep Learning Training Through Transparent Storage Tiering"* was accepted at [ACM/IEEE CCGrid 2022](https://fcrlab.unime.it/ccgrid22/).
+    Our paper *"Accelerating Deep Learning Training Through Transparent Storage Tiering"* was accepted at [ACM/IEEE CCGrid 2022](https://web.archive.org/web/20250906122540/https://fcrlab.unime.it/ccgrid22/).
 
 - date: "2022-01"
   type: paper
@@ -165,7 +165,7 @@
 - date: "2019-10"
   type: award
   text: |-
-    Honored to be awarded with a PhD scholarship from [Fundação para a Ciência e a Tecnologia (FCT)](https://www.fct.pt/index.phtml.en).
+    Honored to be awarded with a PhD scholarship from [Fundação para a Ciência e a Tecnologia (FCT)](https://www.fct.pt/en/).
 
 - date: "2019-10"
   type: talk
