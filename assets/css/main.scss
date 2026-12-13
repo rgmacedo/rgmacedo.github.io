@@ -17,7 +17,7 @@
   --accent-soft: rgba(182, 64, 15, 0.09);
   --mark: #fde7c7;
 
-  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --serif: "Source Serif 4", "Iowan Old Style", Georgia, serif;
   --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -114,7 +114,7 @@ html { scroll-padding-top: 4rem; }   /* in-page links (#…) land below the bar 
   color: var(--ink);
   white-space: nowrap;
 }
-.site-head__name strong { font-weight: 700; }
+.site-head__name strong { font-weight: 600; }
 
 .site-nav { margin-left: auto; min-width: 0; }
 .site-nav ul {
@@ -685,7 +685,7 @@ button.chip { cursor: pointer; }
 /* ---------- home page tweaks ---------- */
 
 .is-home .prose > p:first-child {
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   line-height: 1.55;
   color: var(--ink);
 }
