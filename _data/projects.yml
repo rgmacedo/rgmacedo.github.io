@@ -12,6 +12,7 @@
 #   description  one or two sentences
 #   partners     comma-separated list
 #   reference    { label: grant number or text, url: optional link }
+#   home         false keeps an ongoing project off the home page's list
 # Projects are grouped "As PI" (role contains "PI") and "As Researcher";
 # within each, ongoing projects (no "end") are listed before past ones.
 # Keep entries newest first.
@@ -47,13 +48,15 @@
     label: COMPETE2030-FEDER-01193000/17409
 
 - acronym: PASM-CENTRA
+  home: false
   name: Performance and Sustainability Management in Modern Data Centers
   role: PI
   start: 2024
   description: Research on designing new building block fitted for the performance and sustainability requirements of modern, large-scale infrastructures.
   partners: INESC TEC, AIST, FIU
 
-- acronym: BDC.S+M
+- acronym: BCD.S+M
+  home: false
   name: Modular Blockchain Data Storage and Management System with AI
   role: Researcher
   start: 2024
@@ -63,6 +66,7 @@
     label: NORTE2030-FEDER-00584600/14436
 
 - acronym: CENTRA
+  home: false
   name: Efficient and Secure Data Management for HPC and Cloud Computing
   role: Researcher
   start: 2018

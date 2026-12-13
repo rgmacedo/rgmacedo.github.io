@@ -98,6 +98,18 @@
     if (first && first.nodeName === "STRONG" && p.querySelector("br")) p.classList.add("entry");
   });
 
+  // ---- home: photo as tall as the text beside it ---------------------------
+  var heroPhoto = document.querySelector(".hero__photo");
+  var heroText = heroPhoto && heroPhoto.nextElementSibling;
+  if (heroText && window.ResizeObserver) {
+    var fitPhoto = function () {
+      var side = window.matchMedia("(max-width: 960px)").matches;   // stacked layout: keep CSS size
+      heroPhoto.style.setProperty("--hero-h", side ? "" : Math.round(heroText.getBoundingClientRect().height) + "px");
+    };
+    new ResizeObserver(fitPhoto).observe(heroText);
+    fitPhoto();
+  }
+
   // ---- BibTeX toggles on publication entries ------------------------------
   function closeBib(entry) {
     var btn = entry.querySelector(".chip--bib");

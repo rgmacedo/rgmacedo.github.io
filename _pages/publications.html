@@ -44,13 +44,7 @@ author_profile: true
 <div class="svc-short pubs-selected">
 {% assign selected = pubs | where: "selected", true %}
 {% for p in selected %}
-<article class="pub">
-  <div class="pub__venue">{{ p.short }} &rsquo;{{ p.year | slice: 2, 2 }}</div>
-  <div class="pub__body">
-    <p class="pub__title">{% if p.link != "" %}<a href="{{ p.link }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}{% if p.status %} <span class="pub__status">{{ p.status }}</span>{% endif %}{% if p.award %} <span class="pub__award">{{ p.award }}</span>{% endif %}</p>
-    <p class="pub__meta">{% for a in p.authors %}{% if a == me %}<strong>{{ a }}</strong>{% else %}{{ a }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}{% for l in p.links %}{% if l.kind == "pdf" or l.kind == "code" %}<span class="sep"> · </span><a href="{{ l.url }}">{{ l.label | replace: "Code · ", "Code: " }}</a>{% endif %}{% endfor %}</p>
-  </div>
-</article>
+{% include pub-compact.html p=p %}
 {% endfor %}
 <p class="pubs-more"><a href="?view=full">All {{ pubs.size }} publications &rarr;</a></p>
 </div>

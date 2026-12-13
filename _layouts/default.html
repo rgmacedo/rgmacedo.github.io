@@ -20,47 +20,36 @@
   <body class="{% if is_home %}is-home{% endif %}">
     <a class="skip" href="#content">Skip to content</a>
 
-    <aside class="rail">
-      <div class="rail__inner">
-        <a class="rail__name" href="{{ base_path }}/">{{ site.author.name }}</a>
-        <p class="rail__role"><span>Assistant Researcher</span> <span>INESC TEC &amp; U. Minho</span></p>
-
-        <nav class="rail__nav" aria-label="Main">
-          <ol>
+    <header class="site-head">
+      <div class="site-head__inner">
+        {% assign name_parts = site.author.name | split: " " %}<a class="site-head__name" href="{{ base_path }}/">{% for w in name_parts %}{% if forloop.last %}<strong>{{ w }}</strong>{% else %}{{ w }} {% endif %}{% endfor %}</a>
+        <nav class="site-nav" aria-label="Main">
+          <ul>
             <li><a href="{{ base_path }}/" {% if is_home %}aria-current="page"{% endif %}>About</a></li>
             {% for link in site.data.navigation.main %}
               <li><a href="{{ base_path }}{{ link.url }}" {% if page.url == link.url %}aria-current="page"{% endif %}>{{ link.title }}</a></li>
             {% endfor %}
-          </ol>
+          </ul>
         </nav>
-
-        <ul class="rail__links">
-          {% if site.author.email %}<li><a href="mailto:{{ site.author.email | replace: ' at ', '@' | replace: ' dot ', '.' }}">Email</a></li>{% endif %}
-          {% if site.author.googlescholar %}<li><a href="{{ site.author.googlescholar }}">Scholar</a></li>{% endif %}
-          <li><a href="https://dblp.org/pid/159/9543.html">DBLP</a></li>
-          {% if site.author.github %}<li><a href="https://github.com/{{ site.author.github }}">GitHub</a></li>{% endif %}
-          {% if site.author.linkedin %}<li><a href="https://www.linkedin.com/in/{{ site.author.linkedin }}">LinkedIn</a></li>{% endif %}
-          {% if site.author.mastodon %}<li><a rel="me" href="https://discuss.systems/@rgmacedo">Mastodon</a></li>{% endif %}
-        </ul>
-
         <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
           <span class="theme-toggle__dot"></span><span class="theme-toggle__label">Theme</span>
         </button>
       </div>
-    </aside>
+    </header>
 
     <main id="content" class="main">
       {% if is_home %}
         <header class="hero">
-          <img class="hero__photo" src="{{ site.author.avatar }}" alt="Portrait of {{ site.author.name }}" width="168" height="168">
+          <img class="hero__photo" src="{{ site.author.avatar }}" alt="Portrait of {{ site.author.name }}" width="200" height="200">
           <div>
-            <p class="eyebrow">Storage · Operating systems · HPC · Energy</p>
-            <h1 class="hero__title">Building blocks for <em>faster</em>, <em>sturdier</em>, and <em>greener</em> large-scale infrastructure.</h1>
+            <p class="eyebrow">Storage · Operating Systems · Datacenters</p>
+            <h1 class="hero__title"><em>Storage</em> and <em>operating systems</em> building blocks for <em>modern datacenters</em>.</h1>
+            <p class="hero__who"><strong>{{ site.author.name }}</strong><span class="hero__roles"><span>Assistant Researcher</span><span><a href="https://www.inesctec.pt/en">INESC TEC</a> &amp; <a href="https://www.uminho.pt/EN">University of Minho</a></span></span></p>
+            <p class="hero__links"><a href="{{ base_path }}/files/general/rgmacedo-cv.pdf">CV</a><span class="sep">·</span><a href="mailto:{{ site.author.email | replace: ' at ', '@' | replace: ' dot ', '.' }}">Email</a><span class="sep">·</span><a href="{{ site.author.googlescholar }}">Scholar</a><span class="sep">·</span><a href="https://dblp.org/pid/159/9543.html">DBLP</a><span class="sep">·</span><a href="https://www.linkedin.com/in/{{ site.author.linkedin }}">LinkedIn</a><span class="sep">·</span><a href="https://github.com/{{ site.author.github }}">GitHub</a></p>
           </div>
         </header>
       {% elsif page.title and page.title != "" %}
         <header class="page-head">
-          <p class="eyebrow">{{ site.author.name }}</p>
           <h1 class="page-head__title">{{ page.title }}</h1>
         </header>
       {% endif %}
@@ -70,8 +59,8 @@
       </article>
 
       <footer class="foot">
-        <span>© {{ site.time | date: "%Y" }} {{ site.author.name }}</span>
-        <span>Braga, Portugal</span>
+        <span>© {{ site.time | date: "%Y" }} {{ site.author.name }} · Braga, Portugal</span>
+        <span>Last updated {{ site.time | date: "%B %Y" }}</span>{% comment %} = when the site was last built, i.e. the last push {% endcomment %}
       </footer>
     </main>
 
