@@ -16,6 +16,11 @@ I am an **Assistant Researcher** at [INESC TEC](https://www.inesctec.pt/en) and 
 
 <p class="note"><strong>Prospective PhD students and postdocs:</strong> I do not have open positions for PhD students for Fall 2027. Postdocs who bring their own funding (e.g., MSCA or FCT fellowships) are welcome to reach out. Please <a href="{{ site.baseurl }}/prospective/">read this</a> before sending an email.</p>
 
+Recent news
+===
+{% include news-list.html limit=3 %}
+<p class="pubs-more"><a href="{{ site.baseurl }}/news/">All news &rarr;</a></p>
+
 Selected publications
 ===
 <div class="pubs-selected home-pubs">
@@ -23,11 +28,6 @@ Selected publications
 {% for p in selected limit: 5 %}{% include pub-compact.html p=p %}{% endfor %}
 </div>
 <p class="pubs-more"><a href="{{ site.baseurl }}/publications/">All publications &rarr;</a></p>
-
-Recent news
-===
-{% include news-list.html limit=3 %}
-<p class="pubs-more"><a href="{{ site.baseurl }}/news/">All news &rarr;</a></p>
 
 Ongoing projects
 ===
