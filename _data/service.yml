@@ -52,6 +52,11 @@
       label: IEEE IPDPS
       url: https://www.ipdps.org/
     - year: 2027
+      acronym: ICPP
+      name: 56th ACM International Conference on Parallel Processing
+      label: ACM ICPP
+      url: https://icpp2027.github.io/
+    - year: 2027
       acronym: ICS
       name: 41st ACM International Conference on Supercomputing
       label: ACM ICS
