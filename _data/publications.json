@@ -826,7 +826,7 @@
       "José Pereira",
       "João Paulo"
     ],
-    "venue": "14th ACM International System and Storage Conference (SYSTOR), 2021",
+    "venue": "14th ACM International Systems and Storage Conference (SYSTOR), 2021",
     "short": "SYSTOR",
     "links": [
       {
@@ -850,7 +850,7 @@
         "url": "https://rgmacedo.github.io/files/2021/systor21-bdus/bdus-slides.pdf"
       }
     ],
-    "bibtex": "@inproceedings{faria2021bdus,\n  title     = {{BDUS: Implementing Block Devices in User Space}},\n  author    = {Alberto Faria and Ricardo Macedo and José Pereira and João Paulo},\n  booktitle = {14th ACM International System and Storage Conference (SYSTOR)},\n  series    = {SYSTOR '21},\n  year      = {2021},\n  pages     = {1--11},\n  month     = Jun,\n  articleno = {8},\n  numpages  = {11},\n  publisher = {ACM},\n  doi       = {10.1145/3456727.3463768}\n}",
+    "bibtex": "@inproceedings{faria2021bdus,\n  title     = {{BDUS: Implementing Block Devices in User Space}},\n  author    = {Alberto Faria and Ricardo Macedo and José Pereira and João Paulo},\n  booktitle = {14th ACM International Systems and Storage Conference (SYSTOR)},\n  series    = {SYSTOR '21},\n  year      = {2021},\n  pages     = {1--11},\n  month     = Jun,\n  articleno = {8},\n  numpages  = {11},\n  publisher = {ACM},\n  doi       = {10.1145/3456727.3463768}\n}",
     "link": "https://rgmacedo.github.io/files/2021/systor21-bdus/bdus-paper.pdf",
     "selected": true,
     "award": "Best paper runner-up"
