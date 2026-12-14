@@ -1,7 +1,7 @@
 {% assign p = include.p %}<article class="proj">
   <header class="proj__head">
     <h3 class="proj__acr">{{ p.acronym }}</h3>
-    <span class="proj__years">{{ p.start }} – {% if p.end %}{{ p.end }}{% else %}present{% endif %}</span>
+    <span class="proj__years">{% if p.end and p.end == p.start %}{{ p.start }}{% else %}{{ p.start }} – {% if p.end %}{{ p.end }}{% else %}present{% endif %}{% endif %}</span>
   </header>
   {% if p.name %}<p class="proj__name">{{ p.name }}</p>{% endif %}
   <p class="proj__meta"><span class="proj__role{% if p.role contains 'PI' %} is-lead{% endif %}">{{ p.role }}</span>{% if p.partners %}<span class="sep"> · </span>{{ p.partners }}{% endif %}</p>

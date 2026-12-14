@@ -212,7 +212,7 @@
 
 - name: Alexandre Miranda
   level: msc
-  title: Realistic Fault Assessment in SPDK
+  title: Realistic Assessment of Failures in the SPDK Platform
   coadvisors: João Paulo
   program: U. Minho
   start: 2021
@@ -220,7 +220,7 @@
 
 - name: João Azevedo
   level: msc
-  title: Realistic Fault Assessment for Distributed Storage Systems
+  title: "LazyFS: A file system for assessing applications data durability"
   coadvisors: João Paulo
   program: U. Minho
   start: 2021
@@ -312,13 +312,20 @@
 
 - name: Rúben Adão
   level: mentorship
-  title: Local data placement strategies
+  title: Storage tiering strategies for LSM-based key-value stores
   start: 2021
   end: 2022
 
 - name: Susana Marques and Tomás Costa
   level: mentorship
   title: Benchmark for LSM-based Key-Value Stores
+  start: 2021
+  end: 2021
+
+- name: Alberto Faria
+  level: mentorship
+  title: An Evaluation of Linux Interfaces for Storage I/O
+  coadvisors: João Paulo
   start: 2021
   end: 2021
 

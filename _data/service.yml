@@ -210,7 +210,7 @@
   items:
     - year: 2026
       acronym: FGCS
-      name: Future Generation Compute Systems
+      name: Future Generation Computer Systems
     - year: 2025
       acronym: TACO
       name: ACM Transactions on Architecture and Code Optimization
@@ -238,6 +238,10 @@
       name: IEEE International Conference on Distributed Computing Systems
       label: ICDCS
       url: https://web.archive.org/web/20260720154737/https://icdcs2021.us/
+    - year: 2019
+      acronym: OPODIS
+      name: International Conference on Principles of Distributed Systems
+      label: OPODIS
     - year: 2019
       acronym: SRDS
       name: IEEE International Symposium on Reliable Distributed Systems

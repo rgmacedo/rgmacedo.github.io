@@ -1,5 +1,5 @@
 {% assign p = include.p %}<li>
   <span class="projlist__acr">{{ p.acronym }}</span>
   <span class="projlist__role{% if p.role contains 'PI' %} is-lead{% endif %}">{{ p.role }}</span>
-  <span class="projlist__years">{{ p.start }} – {% if p.end %}{{ p.end }}{% else %}present{% endif %}</span>
+  <span class="projlist__years">{% if p.end and p.end == p.start %}{{ p.start }}{% else %}{{ p.start }} – {% if p.end %}{{ p.end }}{% else %}present{% endif %}{% endif %}</span>
 </li>
