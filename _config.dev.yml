@@ -2,9 +2,6 @@
 
 url: http://localhost:4000
 
-analytics:
-  provider: true
-
 comments:
   disqus:
     shortname            : "mmistakes-dev"

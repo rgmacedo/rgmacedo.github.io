@@ -241,8 +241,6 @@ compress_html:
 
 
 
-# # Analytics
-# analytics:
-#   provider               : "google" # false (default), "google", "google-universal", "custom"
-#   google:
-#     tracking_id          : UA-172409192-1
+# Analytics (Google Analytics 4). Loaded only in production builds (GitHub Pages).
+analytics:
+  google_id: G-8PX48XDEBJ
